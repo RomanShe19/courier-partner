@@ -1,0 +1,7 @@
+# Exclude internal working docs, heavy raw originals, and local preview bundle from public Pages repo
+assets/raw/
+ceo-council-report.md
+tilda.md
+tilda_t123_landing_multilang.html
+privacy.html
+landing_standalone.html

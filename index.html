@@ -89,9 +89,9 @@
 
   #cp-landing .cp-container {
     width: 100%;
-    max-width: 1180px;
+    max-width: 1280px;
     margin: 0 auto;
-    padding: 0 20px;
+    padding: 0 24px;
   }
 
   #cp-landing .cp-num { font-variant-numeric: tabular-nums; }
@@ -269,9 +269,9 @@
 
   #cp-landing .cp-hero-grid {
     display: grid;
-    grid-template-columns: 1.08fr 0.92fr;
-    gap: 44px;
-    align-items: center;
+    grid-template-columns: 0.94fr 1.12fr;
+    gap: 40px;
+    align-items: stretch;
   }
 
   #cp-landing .cp-badge {
@@ -383,58 +383,60 @@
     line-height: 1.45;
   }
 
-  #cp-landing .cp-hero-media { position: relative; }
+  #cp-landing .cp-hero-media { position: relative; display: flex; }
   #cp-landing .cp-hero-img-wrap {
+    width: 100%;
+    height: 100%;
+    min-height: 470px;
     border-radius: var(--cp-radius-lg);
     overflow: hidden;
     background: linear-gradient(135deg, #E4EFF7 0%, #CEE5F5 100%);
-    aspect-ratio: 4 / 3;
     box-shadow: 0 22px 48px rgba(16, 32, 48, 0.14);
     position: relative;
   }
-  #cp-landing .cp-hero-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+  #cp-landing .cp-hero-img-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: 35% center; }
 
-  /* УТП прямо на правой части фото Hero (зона кирпичной стены) */
+  /* УТП прямо на правой части фото Hero (аккуратный баланс) */
   #cp-landing .cp-hero-overlay {
     position: absolute;
-    top: 18px;
-    right: 18px;
-    bottom: 18px;
-    width: 48%;
-    min-width: 210px;
-    max-width: 320px;
+    top: 20px;
+    right: 20px;
+    bottom: 20px;
+    width: 42%;
+    min-width: 195px;
+    max-width: 255px;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    gap: 16px;
+    justify-content: flex-end;
+    gap: 10px;
     pointer-events: none;
   }
   #cp-landing .cp-hero-chip {
-    background: rgba(15, 22, 32, 0.82);
+    background: rgba(15, 22, 32, 0.80);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border: 1.5px solid rgba(255, 255, 255, 0.24);
-    border-radius: 18px;
-    padding: 20px 22px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 15px;
+    padding: 13px 16px;
     color: #FFFFFF;
-    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
   }
   #cp-landing .cp-hero-chip.is-primary {
-    background: linear-gradient(135deg, rgba(0, 168, 232, 0.96) 0%, rgba(0, 130, 200, 0.96) 100%);
-    border-color: rgba(255, 255, 255, 0.42);
+    background: linear-gradient(135deg, rgba(0, 168, 232, 0.94) 0%, rgba(0, 130, 200, 0.94) 100%);
+    border-color: rgba(255, 255, 255, 0.38);
   }
   #cp-landing .cp-hero-chip-title {
-    font-size: 21px;
+    font-size: 16px;
     font-weight: 800;
-    line-height: 1.18;
-    letter-spacing: -0.015em;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
     color: #FFFFFF;
   }
   #cp-landing .cp-hero-chip-sub {
-    font-size: 14.5px;
-    font-weight: 600;
-    color: rgba(255, 255, 255, 0.92);
-    margin-top: 6px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.90);
+    margin-top: 4px;
     line-height: 1.35;
   }
 
@@ -1007,6 +1009,7 @@
     #cp-landing .cp-hero-grid,
     #cp-landing .cp-calc-box,
     #cp-landing .cp-action-wrap { grid-template-columns: 1fr; gap: 26px; }
+    #cp-landing .cp-hero-img-wrap { height: auto; min-height: 0; aspect-ratio: 4 / 3; }
     #cp-landing .cp-hero-title { font-size: 34px; }
     #cp-landing .cp-stages-grid { grid-template-columns: 1fr; }
     #cp-landing .cp-benefits-grid { grid-template-columns: repeat(2, 1fr); }
@@ -1029,16 +1032,16 @@
     #cp-landing .cp-kpi-lbl { font-size: 11.5px; }
 
     #cp-landing .cp-hero-overlay {
-      top: 12px;
-      right: 12px;
-      bottom: 12px;
-      width: 50%;
-      min-width: 165px;
-      gap: 12px;
+      top: 10px;
+      right: 10px;
+      bottom: 10px;
+      width: 45%;
+      min-width: 148px;
+      gap: 8px;
     }
-    #cp-landing .cp-hero-chip { padding: 14px 14px; border-radius: 14px; }
-    #cp-landing .cp-hero-chip-title { font-size: 16.5px; }
-    #cp-landing .cp-hero-chip-sub { font-size: 12.5px; margin-top: 4px; }
+    #cp-landing .cp-hero-chip { padding: 10px 12px; border-radius: 12px; }
+    #cp-landing .cp-hero-chip-title { font-size: 14px; }
+    #cp-landing .cp-hero-chip-sub { font-size: 11.5px; margin-top: 3px; }
 
     #cp-landing .cp-section-title { font-size: 25px; }
     #cp-landing .cp-grid-3 { grid-template-columns: 1fr; gap: 16px; }

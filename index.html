@@ -250,7 +250,7 @@
   /* Секции */
   #cp-landing .cp-section { padding: 72px 0; }
   #cp-landing .cp-section-alt { background-color: var(--cp-bg-alt); }
-  #cp-landing .cp-section-head { max-width: 700px; margin-bottom: 36px; }
+  #cp-landing .cp-section-head { max-width: 100%; margin-bottom: 34px; }
   #cp-landing .cp-section-title {
     font-size: 34px;
     font-weight: 800;
@@ -396,7 +396,7 @@
   }
   #cp-landing .cp-hero-img-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: 35% center; }
 
-  /* УТП прямо на правой части фото Hero (аккуратный баланс) */
+  /* УТП прямо на правой части фото Hero (по вертикальному центру) */
   #cp-landing .cp-hero-overlay {
     position: absolute;
     top: 20px;
@@ -407,8 +407,8 @@
     max-width: 255px;
     display: flex;
     flex-direction: column;
-    justify-content: flex-end;
-    gap: 10px;
+    justify-content: center;
+    gap: 12px;
     pointer-events: none;
   }
   #cp-landing .cp-hero-chip {
@@ -547,21 +547,26 @@
   #cp-landing .cp-format-top {
     position: relative;
     z-index: 2;
-    padding: 16px 18px 0;
+    padding: 14px 16px 0;
+    display: flex;
+    justify-content: flex-start;
+  }
+  #cp-landing .cp-format-card[data-cp-transport="bike"] .cp-format-top,
+  #cp-landing .cp-format-card[data-cp-transport="car"] .cp-format-top {
+    justify-content: flex-end;
   }
   #cp-landing .cp-format-tag {
     display: inline-block;
-    padding: 10px 18px;
-    min-width: 150px;
+    padding: 7px 14px;
     text-align: center;
     border-radius: 999px;
     background: var(--cp-accent);
     color: #FFFFFF;
-    font-size: 16px;
+    font-size: 13.5px;
     font-weight: 800;
     line-height: 1.15;
     letter-spacing: -0.01em;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
   }
   #cp-landing .cp-format-card[data-cp-transport="bike"] .cp-format-tag {
     background: #FFD400;
@@ -835,8 +840,8 @@
   }
   #cp-landing .cp-notice-toast.is-show { display: block; }
 
-  /* Блок 6: FAQ */
-  #cp-landing .cp-faq-list { display: flex; flex-direction: column; gap: 10px; max-width: 860px; }
+  /* Блок 6: FAQ (во всю ширину контейнера) */
+  #cp-landing .cp-faq-list { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 100%; }
   #cp-landing .cp-faq-item {
     background: #FFFFFF;
     border: 1px solid var(--cp-border);
@@ -1046,7 +1051,7 @@
     #cp-landing .cp-section-title { font-size: 25px; }
     #cp-landing .cp-grid-3 { grid-template-columns: 1fr; gap: 16px; }
     #cp-landing .cp-format-card { aspect-ratio: 4 / 3.2; }
-    #cp-landing .cp-format-tag { padding: 9px 16px; font-size: 15px; min-width: 145px; }
+    #cp-landing .cp-format-tag { padding: 7px 14px; font-size: 13.5px; }
     #cp-landing .cp-format-title { font-size: 22px; }
     #cp-landing .cp-format-desc { font-size: 14px; }
 
@@ -1068,8 +1073,13 @@
     #cp-landing .cp-sticky-mobile { display: block; }
   }
   @media (max-width: 380px) {
+    #cp-landing .cp-container { padding: 0 14px; }
     #cp-landing .cp-kpi-val { font-size: 16px; }
     #cp-landing .cp-kpi-lbl { font-size: 10.5px; }
+    #cp-landing .cp-hero-overlay { width: 47%; min-width: 128px; top: 8px; right: 8px; bottom: 8px; gap: 6px; }
+    #cp-landing .cp-hero-chip { padding: 8px 9px; }
+    #cp-landing .cp-hero-chip-title { font-size: 12.5px; }
+    #cp-landing .cp-hero-chip-sub { font-size: 10.5px; }
     #cp-landing .cp-benefits-grid { grid-template-columns: 1fr; }
     #cp-landing .cp-benefit-head { flex-direction: row; align-items: center; }
   }
@@ -1753,7 +1763,7 @@
       ben4_desc: "Термосумку и экипировку выдадут в офисе без предоплаты после короткой активации в Telegram-боте.",
       ben5_title: "Опыт не требуется",
       ben5_desc: "Приложение Яндекс Про само подскажет понятный маршрут от ресторана или магазина до получателя.",
-      ben6_title: "Официальное оформление и помощь",
+      ben6_title: "Оформление и помощь",
       ben6_desc: "Оператор в Telegram подскажет подходящий формат (самозанятость или партнёрский парк) и поможет выбрать первый слот.",
       steps_title: "3 простых этапа до первых выплат",
       steps_desc: "Весь путь от онлайн-регистрации до первого заказа занимает 1–2 дня.",

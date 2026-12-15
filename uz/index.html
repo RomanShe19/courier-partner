@@ -1189,6 +1189,101 @@
     #cp-landing .cp-benefits-grid { grid-template-columns: 1fr; }
     #cp-landing .cp-benefit-head { flex-direction: row; align-items: center; }
   }
+
+  /* Exit-Intent перехват (Desktop Modal + Mobile Bottom Sheet, A/B тест) */
+  .cp-exit-overlay {
+    position: fixed; inset: 0; z-index: 9998;
+    background: rgba(15, 23, 42, 0.58);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    display: none; align-items: center; justify-content: center;
+    padding: 16px;
+    opacity: 0; transition: opacity .22s ease;
+  }
+  .cp-exit-overlay.is-open { display: flex; opacity: 1; }
+  .cp-exit-card {
+    position: relative; width: 100%; max-width: 480px;
+    background: #FFFFFF; border-radius: 22px;
+    padding: 26px 26px 22px;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.34);
+    border: 1px solid #E2E8F0;
+    transform: translateY(12px); transition: transform .24s ease;
+  }
+  .cp-exit-overlay.is-open .cp-exit-card { transform: translateY(0); }
+  .cp-exit-grabber { display: none; width: 40px; height: 4px; background: #CBD5E1; border-radius: 99px; margin: 0 auto 12px; }
+  .cp-exit-close {
+    position: absolute; top: 14px; right: 14px;
+    width: 34px; height: 34px; border-radius: 50%;
+    border: none; background: #F1F5F9; color: #64748B;
+    font-size: 20px; line-height: 1; font-weight: 700; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .cp-exit-close:hover { background: #E2E8F0; color: #111827; }
+  .cp-exit-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #EBF8FF; color: #0077B6;
+    padding: 5px 11px; border-radius: 999px;
+    font-size: 12px; font-weight: 800; margin-bottom: 12px;
+  }
+  .cp-exit-title {
+    margin: 0 0 9px; font-size: 22px; line-height: 1.24; font-weight: 800;
+    color: #111827; padding-right: 28px; text-wrap: balance;
+  }
+  .cp-exit-sub {
+    margin: 0 0 16px; font-size: 14.5px; line-height: 1.5;
+    color: #4B5563; text-wrap: balance;
+  }
+  .cp-exit-chips {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 8px; margin-bottom: 16px;
+  }
+  .cp-exit-chip {
+    background: #ECFDF5; border: 1px solid #A7F3D0;
+    border-radius: 10px; padding: 8px 6px;
+    font-size: 12.5px; font-weight: 700; color: #065F46;
+    text-align: center; white-space: nowrap;
+  }
+  .cp-exit-chip b { color: #059669; margin-right: 3px; }
+  .cp-exit-btn-tg {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; padding: 14px 18px; border-radius: 13px;
+    background: #00A8E8; color: #FFFFFF !important;
+    font-size: 15px; font-weight: 800; text-decoration: none;
+    margin-bottom: 10px; border: none; cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0, 168, 232, 0.28);
+    transition: background .15s;
+  }
+  .cp-exit-btn-tg:hover { background: #008EC5; }
+  .cp-exit-btn-cta {
+    display: flex; align-items: center; justify-content: center;
+    width: 100%; padding: 12px 16px; border-radius: 12px;
+    background: #F1F5F9; color: #1F2937;
+    font-size: 14px; font-weight: 700; text-decoration: none;
+    border: none; cursor: pointer; font-family: inherit;
+    transition: background .15s;
+  }
+  .cp-exit-btn-cta:hover { background: #E2E8F0; }
+  .cp-exit-micro { text-align: center; font-size: 12px; color: #6B7280; margin-top: 11px; }
+  @media (max-width: 640px) {
+    .cp-exit-overlay { align-items: flex-end; padding: 0; }
+    .cp-exit-card {
+      max-width: 100%; border-radius: 22px 22px 0 0;
+      padding: 12px 18px calc(18px + env(safe-area-inset-bottom, 0px));
+      border-bottom: none;
+    }
+    .cp-exit-grabber { display: block; }
+    .cp-exit-close { top: 12px; right: 12px; width: 30px; height: 30px; font-size: 18px; }
+    .cp-exit-badge { font-size: 11px; margin-bottom: 8px; }
+    .cp-exit-title { font-size: 18px; margin-bottom: 7px; }
+    .cp-exit-sub { font-size: 13.5px; margin-bottom: 14px; }
+    .cp-exit-chips { grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px; }
+    .cp-exit-chip-3 { display: none; }
+    .cp-exit-chip { font-size: 12px; padding: 7px 6px; }
+    .cp-exit-btn-tg { padding: 13px 14px; font-size: 14.5px; margin-bottom: 8px; }
+    .cp-exit-btn-cta { padding: 11px 12px; font-size: 13.5px; }
+    .cp-exit-micro { font-size: 11px; margin-top: 9px; }
+  }
+
 </style>
 
 <div id="cp-landing">
@@ -1766,6 +1861,29 @@
       <p class="cp-footer-disclaimer" data-i18n="footer_disclaimer">Ovqat buyurtma xizmatlari (Яндекс.Еда, Яндекс.Лавка, Delivery Club) rasmiy hamkorining axborot resursi. Ijrochilar xizmat hamkoriga jalb qilinadi. Hamkorlik fuqarolik-huquqiy munosabatlar doirasida amalga oshiriladi. Yakuniy mukofot miqdori shahar, harakatlanish usuli, buyurtmalar soni va slotlar davomiyligiga bog‘liq.</p>
     </div>
   </footer>
+
+  <!-- Exit-Intent перехват (A/B тест 50/50) -->
+  <div class="cp-exit-overlay" id="cp-exit-overlay" role="dialog" aria-modal="true" aria-labelledby="cp-exit-title">
+    <div class="cp-exit-card">
+      <div class="cp-exit-grabber" aria-hidden="true"></div>
+      <button type="button" class="cp-exit-close" id="cp-exit-close" aria-label="Закрыть">×</button>
+      <div class="cp-exit-badge" id="cp-exit-badge">💬 Помощь оператора за 2 минуты</div>
+      <h2 class="cp-exit-title" id="cp-exit-title">Остались вопросы по документам или оформлению?</h2>
+      <p class="cp-exit-sub" id="cp-exit-sub">Подскажем, как быстро пройти подключение, забрать термосумку за 0 ₽ и выйти на первый доход.</p>
+      <div class="cp-exit-chips">
+        <div class="cp-exit-chip" id="cp-exit-c1"><b>✓</b>Термосумка 0 ₽</div>
+        <div class="cp-exit-chip" id="cp-exit-c2"><b>✓</b>Старт 1–2 дня</div>
+        <div class="cp-exit-chip cp-exit-chip-3" id="cp-exit-c3"><b>✓</b>Без вложений</div>
+      </div>
+      <a href="https://t.me/petrdobrev" target="_blank" rel="noopener" class="cp-exit-btn-tg" id="cp-exit-tg">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6c.3-1.2-.5-1.7-1.5-1.3L2.7 10.1c-1.2.5-1.2 1.2-.2 1.5l4.5 1.4 10.5-6.6c.5-.3.9-.1.6.2l-8.5 7.7-.3 4.7c.5 0 .7-.2.9-.5l2.2-2.1 4.6 3.4c.8.5 1.4.2 1.6-.8l2.3-14.4z"/></svg>
+        <span id="cp-exit-tg-lbl">Задать вопрос в Telegram</span>
+      </a>
+      <button type="button" class="cp-exit-btn-cta" id="cp-exit-cta">Перейти сразу к анкете (2 мин) →</button>
+      <div class="cp-exit-micro" id="cp-exit-micro">Без спама и звонков · Отвечаем на RU / KY / UZ / TJ</div>
+    </div>
+  </div>
+
 
   <!-- ЛИПКАЯ МОБИЛЬНАЯ ПАНЕЛЬ (появляется после прокрутки Hero) -->
   <div class="cp-sticky-mobile is-hidden" id="cp-sticky-mobile">
@@ -2871,6 +2989,239 @@
   setTransportMode(currentMode, false);
   setHours(8, false);
   applyLanguage(detectInitialLang(), false);
+
+  // Exit-Intent перехват с встроенным A/B тестом 50/50 (A = Вопросы+доход, B = Первые выплаты)
+  (function initExitIntentAB() {
+    var overlay = document.getElementById("cp-exit-overlay");
+    if (!overlay) return;
+    var closeBtn = document.getElementById("cp-exit-close");
+    var tgBtn = document.getElementById("cp-exit-tg");
+    var ctaBtn = document.getElementById("cp-exit-cta");
+    var hasConverted = false;
+    var shown = false;
+    var openedAt = Date.now();
+
+    // Помечаем, если пользователь уже кликнул CTA или Telegram
+    document.addEventListener("click", function(e) {
+      if (e.target.closest("[data-cp-cta]") || e.target.closest("[data-cp-tg]")) {
+        hasConverted = true;
+      }
+    }, true);
+
+    var params = new URLSearchParams(window.location.search);
+    var forcePreview = (params.get("preview_exit") || "").toUpperCase();
+    var variant = (forcePreview === "A" || forcePreview === "B") ? forcePreview : "";
+    if (!variant) {
+      try {
+        variant = localStorage.getItem("cp_exit_ab");
+        if (variant !== "A" && variant !== "B") {
+          variant = Math.random() < 0.5 ? "A" : "B";
+          localStorage.setItem("cp_exit_ab", variant);
+        }
+      } catch (e) {
+        variant = Math.random() < 0.5 ? "A" : "B";
+      }
+    }
+
+    var COPY = {
+      ru: {
+        A: {
+          badge: "💬 Помощь оператора за 2 минуты",
+          titleD: "Остались вопросы по документам или оформлению?",
+          titleM: "Остались вопросы по старту?",
+          sub: "Подскажем, как быстро пройти подключение, забрать термосумку за 0 ₽ и выйти на первый доход.",
+          c1: "Термосумка 0 ₽", c2: "Старт 1–2 дня", c3: "Без вложений",
+          tg: "Задать вопрос в Telegram",
+          cta: "Перейти сразу к анкете (2 мин) →",
+          micro: "Без спама и звонков · Отвечаем на RU / KY / UZ / TJ"
+        },
+        B: {
+          badge: "💬 Помощь оператора за 2 минуты",
+          titleD: "Хотите получить первые выплаты уже через 1–2 дня?",
+          titleM: "Первые выплаты уже через 1–2 дня",
+          sub: "Подскажем, как быстро пройти подключение, забрать термосумку за 0 ₽ и выйти на первый доход на карту.",
+          c1: "До 3 400 ₽/день", c2: "Термосумка 0 ₽", c3: "Выплаты на карту",
+          tg: "Задать вопрос в Telegram",
+          cta: "Перейти сразу к анкете (2 мин) →",
+          micro: "Без спама и звонков · Отвечаем на RU / KY / UZ / TJ"
+        }
+      },
+      ky: {
+        A: {
+          badge: "💬 2 мүнөттө оператордун жардамы",
+          titleD: "Документтер же катталуу боюнча суроолор калдыбы?",
+          titleM: "Баштоо боюнча суроолор калдыбы?",
+          sub: "Тез кошулууга, термосумканы 0 ₽ алууга жана биринчи кирешеге чыгууга жардам беребиз.",
+          c1: "Термосумка 0 ₽", c2: "Баштоо 1–2 күн", c3: "Салымсыз",
+          tg: "Telegram аркылуу суроо берүү",
+          cta: "Анкетага өтүү (2 мүн) →",
+          micro: "Спамсыз · RU / KY / UZ / TJ тилдеринде жооп беребиз"
+        },
+        B: {
+          badge: "💬 2 мүнөттө оператордун жардамы",
+          titleD: "Биринчи төлөмдөрдү 1–2 күндө алгыңыз келеби?",
+          titleM: "Биринчи төлөмдөр 1–2 күндө",
+          sub: "Тез кошулууга, термосумканы 0 ₽ алууга жана картага биринчи киреше алууга жардам беребиз.",
+          c1: "3 400 ₽/күн чейин", c2: "Термосумка 0 ₽", c3: "Картага төлөм",
+          tg: "Telegram аркылуу суроо берүү",
+          cta: "Анкетага өтүү (2 мүн) →",
+          micro: "Спамсыз · RU / KY / UZ / TJ тилдеринде жооп беребиз"
+        }
+      },
+      uz: {
+        A: {
+          badge: "💬 2 daqiqada operator yordami",
+          titleD: "Hujjatlar yoki rasmiylashtirish bo‘yicha savollar qoldimi?",
+          titleM: "Boshlash bo‘yicha savollar qoldimi?",
+          sub: "Tez ulanish, termosumkani 0 ₽ ga olish va birinchi daromadga chiqishda yordam beramiz.",
+          c1: "Termosumka 0 ₽", c2: "Start 1–2 kun", c3: "Sarmoyasiz",
+          tg: "Telegramda savol berish",
+          cta: "Anketaga o‘tish (2 daq) →",
+          micro: "Spamsiz · RU / KY / UZ / TJ tillarida javob beramiz"
+        },
+        B: {
+          badge: "💬 2 daqiqada operator yordami",
+          titleD: "Birinchi to‘lovlarni 1–2 kunda olishni xohlaysizmi?",
+          titleM: "Birinchi to‘lovlar 1–2 kunda",
+          sub: "Tez ulanish, termosumkani 0 ₽ ga olish va kartaga birinchi daromad olishda yordam beramiz.",
+          c1: "3 400 ₽/kun gacha", c2: "Termosumka 0 ₽", c3: "Kartaga to‘lov",
+          tg: "Telegramda savol berish",
+          cta: "Anketaga o‘tish (2 daq) →",
+          micro: "Spamsiz · RU / KY / UZ / TJ tillarida javob beramiz"
+        }
+      },
+      tg: {
+        A: {
+          badge: "💬 Кӯмаки оператор дар 2 дақиқа",
+          titleD: "Оид ба ҳуҷҷатҳо ё бақайдгирӣ савол монд?",
+          titleM: "Оид ба оғоз савол монд?",
+          sub: "Барои зуд пайваст шудан, гирифтани термосумка бо 0 ₽ ва баромадан ба даромади аввал кӯмак мекунем.",
+          c1: "Термосумка 0 ₽", c2: "Оғоз 1–2 рӯз", c3: "Бе сармоя",
+          tg: "Савол додан дар Telegram",
+          cta: "Гузаштан ба анкета (2 дақ) →",
+          micro: "Бе спам · Бо забонҳои RU / KY / UZ / TJ ҷавоб медиҳем"
+        },
+        B: {
+          badge: "💬 Кӯмаки оператор дар 2 дақиқа",
+          titleD: "Мехоҳед пардохтҳои аввалро дар 1–2 рӯз гиред?",
+          titleM: "Пардохтҳои аввал дар 1–2 рӯз",
+          sub: "Барои зуд пайваст шудан, гирифтани термосумка бо 0 ₽ ва даромади аввал ба корт кӯмак мекунем.",
+          c1: "То 3 400 ₽/рӯз", c2: "Термосумка 0 ₽", c3: "Пардохт ба корт",
+          tg: "Савол додан дар Telegram",
+          cta: "Гузаштан ба анкета (2 дақ) →",
+          micro: "Бе спам · Бо забонҳои RU / KY / UZ / TJ ҷавоб медиҳем"
+        }
+      }
+    };
+
+    function applyCopy() {
+      var lang = (typeof currentLang !== "undefined" && COPY[currentLang]) ? currentLang : "ru";
+      var c = COPY[lang][variant] || COPY.ru.A;
+      var isMob = window.innerWidth <= 640;
+      document.getElementById("cp-exit-badge").textContent = c.badge;
+      document.getElementById("cp-exit-title").textContent = isMob ? c.titleM : c.titleD;
+      document.getElementById("cp-exit-sub").textContent = c.sub;
+      document.getElementById("cp-exit-c1").innerHTML = "<b>✓</b>" + c.c1;
+      document.getElementById("cp-exit-c2").innerHTML = "<b>✓</b>" + c.c2;
+      document.getElementById("cp-exit-c3").innerHTML = "<b>✓</b>" + c.c3;
+      document.getElementById("cp-exit-tg-lbl").textContent = c.tg;
+      ctaBtn.textContent = c.cta;
+      document.getElementById("cp-exit-micro").textContent = c.micro;
+      if (CP_CONFIG && CP_CONFIG.supportTelegramUrl) {
+        tgBtn.href = CP_CONFIG.supportTelegramUrl;
+      }
+    }
+
+    function openExitModal() {
+      if (shown || hasConverted) return;
+      if (!forcePreview) {
+        try {
+          if (sessionStorage.getItem("cp_exit_shown") === "1") return;
+          sessionStorage.setItem("cp_exit_shown", "1");
+        } catch (e) {}
+      }
+      shown = true;
+      applyCopy();
+      overlay.classList.add("is-open");
+      if (CP_CONFIG && CP_CONFIG.ymCounterId && typeof window.ym === "function") {
+        try {
+          window.ym(CP_CONFIG.ymCounterId, "params", { exit_intent_shown: variant });
+          window.ym(CP_CONFIG.ymCounterId, "reachGoal", "exit_intent_show", {
+            ab_variant: variant, lang: currentLang || "ru", city: urlCity || ""
+          });
+        } catch (e) {}
+      }
+    }
+
+    function closeExitModal() {
+      overlay.classList.remove("is-open");
+    }
+
+    closeBtn.addEventListener("click", closeExitModal);
+    overlay.addEventListener("click", function(e) {
+      if (e.target === overlay) closeExitModal();
+    });
+    document.addEventListener("keydown", function(e) {
+      if (e.key === "Escape" && overlay.classList.contains("is-open")) closeExitModal();
+    });
+
+    tgBtn.addEventListener("click", function() {
+      hasConverted = true;
+      if (CP_CONFIG && CP_CONFIG.ymCounterId && typeof window.ym === "function") {
+        try {
+          window.ym(CP_CONFIG.ymCounterId, "params", { exit_intent_click_tg: variant });
+          window.ym(CP_CONFIG.ymCounterId, "reachGoal", "click_tg_support", {
+            source: "exit_intent", ab_variant: variant, lang: currentLang || "ru", city: urlCity || ""
+          });
+        } catch (e) {}
+      }
+      closeExitModal();
+    });
+
+    ctaBtn.addEventListener("click", function() {
+      hasConverted = true;
+      if (CP_CONFIG && CP_CONFIG.ymCounterId && typeof window.ym === "function") {
+        try {
+          window.ym(CP_CONFIG.ymCounterId, "params", { exit_intent_click_cta: variant });
+        } catch (e) {}
+      }
+      closeExitModal();
+      var mainCta = document.querySelector("[data-cp-cta]");
+      if (mainCta) mainCta.click();
+    });
+
+    if (forcePreview === "A" || forcePreview === "B") {
+      setTimeout(openExitModal, 350);
+      return;
+    }
+
+    // Desktop trigger: mouse leaves top edge after 12s on page
+    document.addEventListener("mouseout", function(e) {
+      if (window.innerWidth <= 640) return;
+      if (Date.now() - openedAt < 12000) return;
+      if (!e.relatedTarget && e.clientY <= 12) openExitModal();
+    });
+
+    // Mobile triggers: fast upward scroll after reading OR 35s without CTA click
+    var lastY = window.scrollY || 0;
+    var maxScrollY = 0;
+    window.addEventListener("scroll", function() {
+      if (window.innerWidth > 640 || shown || hasConverted) return;
+      var y = window.scrollY || 0;
+      if (y > maxScrollY) maxScrollY = y;
+      if (Date.now() - openedAt >= 12000 && maxScrollY > 450 && (lastY - y) > 120) {
+        openExitModal();
+      }
+      lastY = y;
+    }, { passive: true });
+
+    setTimeout(function() {
+      if (window.innerWidth <= 640 && !shown && !hasConverted) {
+        openExitModal();
+      }
+    }, 35000);
+  })();
+
 })();
 </script>
 

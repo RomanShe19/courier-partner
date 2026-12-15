@@ -46,6 +46,24 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eda-reg.ru/" />
   </url>
   <url>
+    <loc>https://eda-reg.ru/guide/samozanyatost/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://eda-reg.ru/guide/sng/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://eda-reg.ru/guide/formats/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://eda-reg.ru/privacy/</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>

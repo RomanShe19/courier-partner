@@ -1189,6 +1189,33 @@
     #cp-landing .cp-benefits-grid { grid-template-columns: 1fr; }
     #cp-landing .cp-benefit-head { flex-direction: row; align-items: center; }
   }
+
+  /* Интерактивная проверка города */
+  .cp-city-bar { background: #FFFFFF; border-top: 1px solid #E5EEF5; border-bottom: 1px solid #E5EEF5; padding: 22px 0; }
+  .cp-city-box { background: #F4F9FD; border: 1.5px solid #D4EBF8; border-radius: 18px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; }
+  .cp-city-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .cp-city-title { font-size: 17px; font-weight: 800; color: #161B22; margin: 0; }
+  .cp-city-sub { font-size: 13.5px; color: #556070; margin: 2px 0 0; }
+  .cp-city-search { position: relative; flex: 1 1 280px; max-width: 420px; }
+  .cp-city-input { width: 100%; height: 46px; padding: 0 42px 0 15px; border-radius: 12px; border: 1.5px solid #CBDCE8; background: #FFFFFF; font-family: inherit; font-size: 15px; font-weight: 600; color: #161B22; outline: none; transition: border-color .15s; }
+  .cp-city-input:focus { border-color: #00A8E8; box-shadow: 0 0 0 3px rgba(0,168,232,0.14); }
+  .cp-city-icon { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: #64748B; pointer-events: none; }
+  .cp-city-list { position: absolute; left: 0; right: 0; top: 50px; background: #FFFFFF; border: 1px solid #D4EBF8; border-radius: 12px; box-shadow: 0 12px 28px rgba(16,32,48,0.12); max-height: 220px; overflow-y: auto; z-index: 40; display: none; }
+  .cp-city-list.open { display: block; }
+  .cp-city-opt { padding: 10px 14px; font-size: 14px; font-weight: 600; color: #161B22; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+  .cp-city-opt:hover { background: #EBF8FF; color: #006C9B; }
+  .cp-city-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .cp-city-chip { padding: 5px 11px; border-radius: 999px; background: #FFFFFF; border: 1px solid #D4EBF8; font-size: 12.5px; font-weight: 700; color: #334155; cursor: pointer; transition: .15s; font-family: inherit; }
+  .cp-city-chip:hover { border-color: #00A8E8; color: #006C9B; }
+  .cp-city-result { display: none; background: #FFFFFF; border: 1.5px solid #00A8E8; border-radius: 14px; padding: 14px 16px; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .cp-city-result.show { display: flex; }
+  .cp-city-res-text { font-size: 14.5px; color: #161B22; font-weight: 700; }
+  .cp-city-res-meta { font-size: 13px; color: #556070; font-weight: 500; margin-top: 2px; }
+  .cp-city-res-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .cp-city-go { padding: 10px 16px; border-radius: 10px; background: #00A8E8; color: #FFFFFF; font-size: 13.5px; font-weight: 800; text-decoration: none; border: none; cursor: pointer; font-family: inherit; }
+  .cp-city-go:hover { background: #008EC5; }
+  .cp-city-page { padding: 10px 14px; border-radius: 10px; background: #EBF8FF; color: #006C9B; font-size: 13px; font-weight: 700; text-decoration: none; }
+
 </style>
 
 <div id="cp-landing">
@@ -1300,6 +1327,45 @@
   </section>
 
   <!-- БЛОК 2: КАЛЬКУЛЯТОР ДОХОДА + ФОРМАТЫ -->
+
+  <!-- Интерактивная проверка доступности города -->
+  <section class="cp-city-bar" id="cp-city-check" aria-label="Проверка доступности города">
+    <div class="cp-container">
+      <div class="cp-city-box">
+        <div class="cp-city-row">
+          <div>
+            <h2 class="cp-city-title">Проверьте подключение в вашем городе</h2>
+            <p class="cp-city-sub">Доступно более 150 городов РФ — выберите город, чтобы подтвердить слоты</p>
+          </div>
+          <div class="cp-city-search">
+            <input type="text" id="cp-city-search-input" class="cp-city-input" placeholder="Введите ваш город, например: Казань" autocomplete="off" aria-label="Поиск города">
+            <svg class="cp-city-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <div class="cp-city-list" id="cp-city-search-list" role="listbox"></div>
+          </div>
+        </div>
+        <div class="cp-city-chips">
+          <span style="font-size:12px;font-weight:700;color:#64748B;">Популярные:</span>
+          <button type="button" class="cp-city-chip" data-city-pick="Москва">Москва</button>
+          <button type="button" class="cp-city-chip" data-city-pick="Санкт-Петербург">Санкт-Петербург</button>
+          <button type="button" class="cp-city-chip" data-city-pick="Казань">Казань</button>
+          <button type="button" class="cp-city-chip" data-city-pick="Владивосток">Владивосток</button>
+          <button type="button" class="cp-city-chip" data-city-pick="Краснодар">Краснодар</button>
+          <button type="button" class="cp-city-chip" data-city-pick="Екатеринбург">Екатеринбург</button>
+        </div>
+        <div class="cp-city-result" id="cp-city-result" aria-live="polite">
+          <div>
+            <div class="cp-city-res-text" id="cp-city-res-text"></div>
+            <div class="cp-city-res-meta" id="cp-city-res-meta"></div>
+          </div>
+          <div class="cp-city-res-actions">
+            <a href="#" id="cp-city-page-link" class="cp-city-page" style="display:none;">Условия города</a>
+            <button type="button" id="cp-city-go-btn" class="cp-city-go">Начать подключение →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="cp-section cp-section-alt" id="cp-formats">
     <div class="cp-container">
       <div class="cp-section-head">
@@ -2902,6 +2968,87 @@
   setTransportMode(currentMode, false);
   setHours(8, false);
   applyLanguage(detectInitialLang(), false);
+
+  // Интерактивная проверка города (180+ городов РФ)
+  (function initCityChecker() {
+    var cities = ["Абакан", "Адлер", "Альметьевск", "Анапа", "Ангарск", "Апрелевка", "Армавир", "Архангельск", "Астрахань", "Балаково", "Балашиха", "Барнаул", "Батайск", "Белгород", "Бердск", "Бийск", "Благовещенск", "Бронницы", "Брянск", "Великий Новгород", "Видное", "Владивосток", "Владикавказ", "Владимир", "Волгоград", "Волгодонск", "Волжский", "Вологда", "Воронеж", "Воскресенск", "Всеволожск", "Выборг", "Гатчина", "Геленджик", "Дзержинск", "Дзержинский", "Дмитров", "Долгопрудный", "Домодедово", "Дубна", "Егорьевск", "Ейск", "Екатеринбург", "Елабуга", "Ессентуки", "Железнодорожный", "Жуковский", "Звенигород", "Зеленоград", "Зеленодольск", "Иваново", "Ивантеевка", "Ижевск", "Иркутск", "Истра", "Йошкар-Ола", "Казань", "Калининград", "Калуга", "Камышин", "Кемерово", "Кингисепп", "Киров", "Кисловодск", "Клин", "Ковров", "Коломна", "Колпино", "Комсомольск-на-Амуре", "Королёв", "Кострома", "Котельники", "Красная Поляна", "Красногорск", "Краснодар", "Красное Село", "Красноярск", "Курган", "Курск", "Липецк", "Лобня", "Лыткарино", "Люберцы", "Магнитогорск", "Майкоп", "Махачкала", "Миасс", "Минеральные Воды", "Можайск", "Москва", "Мурманск", "Муром", "Мытищи", "Набережные Челны", "Нальчик", "Наро-Фоминск", "Нахабино", "Находка", "Невинномысск", "Нефтекамск", "Нефтеюганск", "Нижневартовск", "Нижнекамск", "Нижний Новгород", "Нижний Тагил", "Новокузнецк", "Новомосковск", "Новороссийск", "Новосибирск", "Новочеркасск", "Новый Уренгой", "Ногинск", "Обнинск", "Одинцово", "Омск", "Оренбург", "Орехово-Зуево", "Орёл", "Павловский Посад", "Пенза", "Пермь", "Петергоф", "Петрозаводск", "Подольск", "Псков", "Пушкин", "Пушкино", "Пятигорск", "Раменское", "Реутов", "Ростов-на-Дону", "Рыбинск", "Рязань", "Самара", "Санкт-Петербург", "Саранск", "Саратов", "Северодвинск", "Сергиев Посад", "Серпухов", "Смоленск", "Солнечногорск", "Сосновый Бор", "Сочи", "Ставрополь", "Старый Оскол", "Стерлитамак", "Ступино", "Сургут", "Сызрань", "Сыктывкар", "Таганрог", "Тамбов", "Тверь", "Тобольск", "Тольятти", "Томск", "Троицк", "Тула", "Тюмень", "Улан-Удэ", "Ульяновск", "Уссурийск", "Уфа", "Фрязино", "Хабаровск", "Ханты-Мансийск", "Химки", "Чебоксары", "Челябинск", "Череповец", "Чехов", "Чита", "Шахты", "Щербинка", "Щёлково", "Электросталь", "Якутск", "Ярославль"];
+    var slugs = {"Москва": "moskva", "Новый Уренгой": "novyy-urengoy", "Владивосток": "vladivostok", "Хабаровск": "khabarovsk", "Санкт-Петербург": "spb", "Ростов-на-Дону": "rostov-na-donu", "Казань": "kazan", "Калининград": "kaliningrad", "Благовещенск": "blagoveshchensk", "Томск": "tomsk", "Красноярск": "krasnoyarsk", "Сочи": "sochi", "Иркутск": "irkutsk", "Барнаул": "barnaul", "Мурманск": "murmansk", "Екатеринбург": "ekaterinburg", "Нижний Новгород": "nizhniy-novgorod", "Воронеж": "voronezh", "Пермь": "perm", "Ставрополь": "stavropol", "Новосибирск": "novosibirsk", "Краснодар": "krasnodar", "Самара": "samara", "Уфа": "ufa", "Тюмень": "tyumen"};
+    var input = document.getElementById("cp-city-search-input");
+    var list = document.getElementById("cp-city-search-list");
+    var resBox = document.getElementById("cp-city-result");
+    var resText = document.getElementById("cp-city-res-text");
+    var resMeta = document.getElementById("cp-city-res-meta");
+    var pageLink = document.getElementById("cp-city-page-link");
+    var goBtn = document.getElementById("cp-city-go-btn");
+    if (!input || !list || !resBox) return;
+
+    function norm(v) { return (v || "").toLowerCase().replace(/ё/g, "е").trim(); }
+
+    function selectCity(cityName, found) {
+      input.value = cityName;
+      list.classList.remove("open");
+      userInteracted = true;
+      if (typeof syncCityValue === "function") syncCityValue(cityName);
+      resBox.classList.add("show");
+      if (found) {
+        resText.textContent = "✓ " + cityName + " — подключение открыто!";
+        resMeta.textContent = "Доступны форматы: пешком, вело и авто · Термосумка 0 ₽ · Старт за 1–2 дня";
+      } else {
+        resText.textContent = "Проверим доступность в городе «" + cityName + "»";
+        resMeta.textContent = "Укажите город в анкете — или уточните в Telegram за 2 минуты";
+      }
+      if (slugs[cityName]) {
+        pageLink.href = "./city/" + slugs[cityName] + "/";
+        pageLink.style.display = "inline-flex";
+      } else {
+        pageLink.style.display = "none";
+      }
+    }
+
+    function renderSuggestions(q) {
+      var nq = norm(q);
+      if (!nq) { list.classList.remove("open"); return; }
+      var matches = cities.filter(function(c) { return norm(c).indexOf(nq) !== -1; }).slice(0, 8);
+      if (!matches.length) {
+        list.innerHTML = '<div class="cp-city-opt" data-missing="1"><span>Проверить «' + q.replace(/</g, "&lt;") + '» в анкете</span><span style="color:#008AC4;font-size:12px;">→</span></div>';
+      } else {
+        list.innerHTML = matches.map(function(c) {
+          return '<div class="cp-city-opt" data-city="' + c + '"><span>' + c + '</span><span style="color:#10B981;font-size:12px;font-weight:700;">Открыто</span></div>';
+        }).join("");
+      }
+      list.classList.add("open");
+    }
+
+    input.addEventListener("input", function() { renderSuggestions(input.value); });
+    input.addEventListener("keydown", function(e) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        var nq = norm(input.value);
+        var exact = cities.find(function(c) { return norm(c) === nq || norm(c).indexOf(nq) === 0; });
+        if (exact) selectCity(exact, true);
+        else if (input.value.trim()) selectCity(input.value.trim(), false);
+      }
+    });
+    list.addEventListener("click", function(e) {
+      var item = e.target.closest(".cp-city-opt");
+      if (!item) return;
+      if (item.dataset.city) selectCity(item.dataset.city, true);
+      else if (input.value.trim()) selectCity(input.value.trim(), false);
+    });
+    document.querySelectorAll("[data-city-pick]").forEach(function(btn) {
+      btn.addEventListener("click", function() { selectCity(btn.getAttribute("data-city-pick"), true); });
+    });
+    document.addEventListener("click", function(e) {
+      if (!e.target.closest(".cp-city-search")) list.classList.remove("open");
+    });
+    if (goBtn) {
+      goBtn.addEventListener("click", function() {
+        var mainCta = document.querySelector("[data-cp-cta]");
+        if (mainCta) mainCta.click();
+      });
+    }
+  })();
+
 })();
 </script>
 

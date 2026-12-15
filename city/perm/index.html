@@ -2436,7 +2436,7 @@
       var u = new URL(base);
       var utm = captureAndGetUtm();
       if (!utm.utm_content) {
-        utm.utm_content = "lang_" + currentLang + "_" + currentMode;
+        utm.utm_content = "city_perm_" + currentMode;
       }
       Object.keys(utm).forEach(function(k) {
         if (!utm[k]) return;

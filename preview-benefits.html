@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Сравнение вариантов А и Б — Блок преимуществ (Mobile Preview)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #EEF3F8;
+      --surface: #FFFFFF;
+      --alt: #F4F8FB;
+      --text: #161B22;
+      --muted: #556070;
+      --border: #DCE6EF;
+      --accent: #00A8E8;
+      --accent-dark: #006C9B;
+      --accent-soft: #E5F6FD;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px 14px 48px;
+      line-height: 1.45;
+    }
+    .page-head {
+      max-width: 860px;
+      margin: 0 auto 20px;
+      text-align: center;
+    }
+    .page-head h1 { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
+    .page-head p { font-size: 14px; color: var(--muted); }
+
+    .compare-grid {
+      max-width: 860px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 390px));
+      justify-content: center;
+      gap: 28px;
+      align-items: start;
+    }
+    @media (max-width: 840px) {
+      .compare-grid { grid-template-columns: minmax(0, 390px); }
+    }
+
+    .phone-frame {
+      background: var(--surface);
+      border-radius: 28px;
+      border: 6px solid #1C2430;
+      box-shadow: 0 20px 50px rgba(16, 32, 48, 0.16);
+      overflow: hidden;
+    }
+    .phone-label {
+      background: #1C2430;
+      color: #FFFFFF;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .phone-label span.tag {
+      background: var(--accent);
+      color: #fff;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .phone-screen {
+      padding: 22px 14px 24px;
+      background: #FFFFFF;
+    }
+
+    .sec-title { font-size: 22px; font-weight: 800; line-height: 1.18; margin-bottom: 6px; }
+    .sec-desc { font-size: 13.5px; color: var(--muted); margin-bottom: 16px; }
+
+    /* Вариант А: 3 выделенные верхние + 6 компактных 2×3 */
+    .a-top-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .a-featured {
+      background: linear-gradient(135deg, #E8F7FE 0%, #F4FBFF 100%);
+      border: 1.5px solid #A8E0F9;
+      border-radius: 14px;
+      padding: 13px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .a-featured.is-hero {
+      background: linear-gradient(135deg, #00A8E8 0%, #0084C9 100%);
+      border-color: transparent;
+      color: #FFFFFF;
+    }
+    .a-featured.is-hero .card-desc { color: rgba(255,255,255,0.92); }
+    .a-featured.is-hero .ico { background: rgba(255,255,255,0.20); color: #FFFFFF; }
+
+    .ico {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .card-title { font-size: 14.5px; font-weight: 800; line-height: 1.22; margin-bottom: 3px; }
+    .card-desc { font-size: 12.5px; color: var(--muted); line-height: 1.38; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+    }
+    .mini-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .mini-card .ico { width: 30px; height: 30px; border-radius: 8px; }
+    .mini-card .card-title { font-size: 13.5px; margin-bottom: 0; }
+    .mini-card .card-desc { font-size: 12px; line-height: 1.35; }
+    .mini-card.span-2 { grid-column: 1 / -1; flex-direction: row; align-items: flex-start; gap: 11px; }
+
+    /* Вариант Б: Вкладки */
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--muted);
+      padding: 9px 6px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .tab-btn.is-active {
+      background: var(--accent);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(0, 168, 232, 0.28);
+    }
+    .tab-pane { display: none; }
+    .tab-pane.is-active { display: block; }
+  </style>
+</head>
+<body>
+  <div class="page-head">
+    <h1>Визуализация блока «Преимущества» (мобильная версия 390px)</h1>
+    <p>Оба варианта уже вычищены от стоп-слов партнёрки. В Варианте Б вкладки кликабельны — попробуйте переключить.</p>
+  </div>
+
+  <div class="compare-grid">
+    <!-- ВАРИАНТ А -->
+    <div class="phone-frame">
+      <div class="phone-label">
+        <span>Вариант А — Единая сетка (9 карточек)</span>
+        <span class="tag">Рекомендую</span>
+      </div>
+      <div class="phone-screen">
+        <h2 class="sec-title">Преимущества сотрудничества</h2>
+        <p class="sec-desc">Доплаты, бонусы и защита на каждом слоте — всё видно сразу без переключения вкладок.</p>
+
+        <div class="a-top-stack">
+          <div class="a-featured is-hero">
+            <div class="ico">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M9 12h6M12 9v6"/></svg>
+            </div>
+            <div>
+              <div class="card-title">Гарантированная выплата на слоте</div>
+              <div class="card-desc">Минимальное вознаграждение начисляется, даже если на слоте нет заказов.</div>
+            </div>
+          </div>
+
+          <div class="a-featured">
+            <div class="ico">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>
+            </div>
+            <div>
+              <div class="card-title">100% чаевых — ваши</div>
+              <div class="card-desc">Все чаевые от клиентов полностью остаются курьеру без комиссий.</div>
+            </div>
+          </div>
+
+          <div class="a-featured">
+            <div class="ico">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/></svg>
+            </div>
+            <div>
+              <div class="card-title">Бонусная программа</div>
+              <div class="card-desc">Доплаты за количество заказов, часы пик и выход на слоты в выходные.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="mini-card">
+            <div class="ico">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+            </div>
+            <div class="card-title">Повышенные коэффициенты</div>
+            <div class="card-desc">В высокий спрос вознаграждение за заказ увеличивается.</div>
+          </div>
+
+          <div class="mini-card">
+            <div class="ico">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+            </div>
+            <div class="card-title">Доплаты за вес 10–15 кг</div>
+            <div class="card-desc">За тяжёлые заказы предусмотрена дополнительная выплата.</div>
+          </div>
+
+          <div class="mini-card">
+            <div class="ico">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div class="card-title">Компенсация ожидания</div>
+            <div class="card-desc">До 20 минут ожидания в ресторане включаются в выплату.</div>
+          </div>
+
+          <div class="mini-card">
+            <div class="ico">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <div class="card-title">Свободное расписание</div>
+            <div class="card-desc">Сами выбираете время и длительность слотов.</div>
+          </div>
+
+          <div class="mini-card">
+            <div class="ico">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div class="card-title">Страхование 24/7</div>
+            <div class="card-desc">Во время доставок и в личное время — за счёт сервиса и страховой.</div>
+          </div>
+
+          <div class="mini-card">
+            <div class="ico">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M12 3v18M5 8h14M6 8l-2 6h4l-2-6zM18 8l-2 6h4l-2-6z"/></svg>
+            </div>
+            <div class="card-title">Юр. поддержка</div>
+            <div class="card-desc">До 3 бесплатных консультаций каждый месяц.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ВАРИАНТ Б -->
+    <div class="phone-frame">
+      <div class="phone-label">
+        <span>Вариант Б — Две вкладки (9 + 6)</span>
+        <span class="tag" style="background:#556070;">Кликабельно</span>
+      </div>
+      <div class="phone-screen">
+        <h2 class="sec-title">Преимущества сотрудничества</h2>
+        <p class="sec-desc">Переключайте вкладки, чтобы посмотреть доплаты, защиту и базовые условия старта.</p>
+
+        <div class="tabs">
+          <button type="button" class="tab-btn is-active" data-tab="b1">Доплаты и защита (9)</button>
+          <button type="button" class="tab-btn" data-tab="b2">Условия старта (6)</button>
+        </div>
+
+        <div class="tab-pane is-active" id="pane-b1">
+          <div class="grid-2">
+            <div class="mini-card span-2" style="background:var(--accent-soft); border-color:#A8E0F9;">
+              <div class="ico" style="background:#00A8E8; color:#fff;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M9 12h6M12 9v6"/></svg>
+              </div>
+              <div>
+                <div class="card-title">Гарантированная выплата на слоте</div>
+                <div class="card-desc">Минимальное вознаграждение даже без заказов на слоте.</div>
+              </div>
+            </div>
+
+            <div class="mini-card">
+              <div class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></div>
+              <div class="card-title">100% чаевых ваши</div>
+              <div class="card-desc">Полностью остаются курьеру.</div>
+            </div>
+
+            <div class="mini-card">
+              <div class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/></svg></div>
+              <div class="card-title">Бонусы и пик</div>
+              <div class="card-desc">За объём, часы пик и выходные.</div>
+            </div>
+
+            <div class="mini-card">
+              <div class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg></div>
+              <div class="card-title">Коэффициенты</div>
+              <div class="card-desc">Рост дохода в высокий спрос.</div>
+            </div>
+
+            <div class="mini-card">
+              <div class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 16V8l-9-5-9 5v8l9 5 9-5z"/></svg></div>
+              <div class="card-title">Вес 10–15 кг</div>
+              <div class="card-desc">Доплата за тяжёлые заказы.</div>
+            </div>
+
+            <div class="mini-card">
+              <div class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+              <div class="card-title">Ожидание до 20 мин</div>
+              <div class="card-desc">Включается в выплату.</div>
+            </div>
+
+            <div class="mini-card">
+              <div class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="3" y="4" width="18" height="18" rx="2"/></svg></div>
+              <div class="card-title">Свободные слоты</div>
+              <div class="card-desc">Сами выбираете время.</div>
+            </div>
+
+            <div class="mini-card">
+              <div class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+              <div class="card-title">Страхование 24/7</div>
+              <div class="card-desc">На слоте и в личное время.</div>
+            </div>
+
+            <div class="mini-card">
+              <div class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M12 3v18M5 8h14"/></svg></div>
+              <div class="card-title">Юр. поддержка</div>
+              <div class="card-desc">До 3 консультаций в месяц.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-pane" id="pane-b2">
+          <div class="grid-2">
+            <div class="mini-card">
+              <div class="card-title">Еженедельные / ежедневные выплаты</div>
+              <div class="card-desc">Напрямую на банковскую карту (кроме выходных).</div>
+            </div>
+            <div class="mini-card">
+              <div class="card-title">Район на выбор</div>
+              <div class="card-desc">Рядом с домом, учёбой или где выше спрос.</div>
+            </div>
+            <div class="mini-card">
+              <div class="card-title">Термосумка — 0 ₽</div>
+              <div class="card-desc">Выдадут в офисе без предоплаты.</div>
+            </div>
+            <div class="mini-card">
+              <div class="card-title">Опыт не требуется</div>
+              <div class="card-desc">Яндекс Про подскажет маршрут.</div>
+            </div>
+            <div class="mini-card">
+              <div class="card-title">Свободное расписание</div>
+              <div class="card-desc">Утром, днём, вечером или по выходным.</div>
+            </div>
+            <div class="mini-card">
+              <div class="card-title">Оформление и помощь</div>
+              <div class="card-desc">Оператор в Telegram поможет на каждом шаге.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.querySelectorAll('.tab-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var id = btn.getAttribute('data-tab');
+        document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.toggle('is-active', b === btn); });
+        document.querySelectorAll('.tab-pane').forEach(function(p) { p.classList.toggle('is-active', p.id === 'pane-' + id); });
+      });
+    });
+  </script>
+</body>
+</html>

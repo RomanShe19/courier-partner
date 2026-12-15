@@ -1,5 +1,6 @@
 # Exclude internal working docs, heavy raw originals, and local preview bundle from public Pages repo
 assets/raw/
+assets/creatives-rsya/
 ceo-council-report.md
 tilda.md
 tilda_t123_landing_multilang.html

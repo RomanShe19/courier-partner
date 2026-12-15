@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Курьер-партнёр сервисов заказа еды — официальное подключение</title>
-  <meta name="description" content="Официальный партнёр сервисов заказа еды (Яндекс.Еда, Яндекс.Лавка, Delivery Club). Свободное расписание, еженедельные / ежедневные выплаты, старт за 1–2 дня.">
+  <title>Курьер-партнёр сервисов заказа еды — подключение</title>
+  <meta name="description" content="Партнёр сервисов заказа еды (Яндекс.Еда, Яндекс.Лавка, Delivery Club). Свободное расписание, еженедельные / ежедневные выплаты, старт за 1–2 дня.">
   <link rel="icon" type="image/svg+xml" href="./assets/icon.svg">
 
   <!--
@@ -918,6 +918,30 @@
     padding-bottom: 20px;
     border-bottom: 1px solid var(--cp-border);
   }
+  #cp-landing .cp-footer-req-row {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  #cp-landing .cp-footer-mail-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: #FFFFFF;
+    border: 1px solid var(--cp-border);
+    color: var(--cp-accent-dark);
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+  }
+  #cp-landing .cp-footer-mail-btn:hover {
+    background: var(--cp-accent-soft);
+    border-color: var(--cp-accent);
+    color: var(--cp-accent);
+  }
   #cp-landing .cp-footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
   #cp-landing .cp-footer-link {
     background: none;
@@ -1624,7 +1648,12 @@
       <div class="cp-footer-top">
         <div>
           <strong style="color: var(--cp-text); font-size: 14px;" data-i18n="brand_name">Партнёр сервисов заказа еды</strong>
-          <div style="margin-top: 4px;" id="cp-requisites">ИП / ООО «Ваша компания» • ИНН 000000000000 • ОГРНИП 000000000000000</div>
+          <div class="cp-footer-req-row">
+            <span id="cp-requisites">СЗ Добрев П.С. • ИНН 253609325618</span>
+            <a id="cp-footer-email" href="mailto:p.dobrev0702@yandex.ru" class="cp-footer-mail-btn" title="p.dobrev0702@yandex.ru" aria-label="Написать на почту">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>
+            </a>
+          </div>
         </div>
         <div class="cp-footer-links">
           <a href="/privacy" class="cp-footer-link" id="cp-footer-privacy-link" target="_blank" rel="noopener" data-i18n="footer_privacy">Политика конфиденциальности</a>
@@ -1670,7 +1699,7 @@
      ========================================================================== */
   var CP_CONFIG = {
     // 1. ВАША ПАРТНЁРСКАЯ ССЫЛКА ИЗ ЛК
-    partnerUrl: "https://ВАША-ПАРТНЕРСКАЯ-ССЫЛКА.ru/",
+    partnerUrl: "https://reg.eda.yandex.ru/?advertisement_campaign=forms_for_agents&user_invite_code=ebd52352510b4660ae467eff2cfb058f&utm_content=blank",
 
     // 2. РЕЖИМ РАБОТЫ:
     // "quick_redirect"    — (по умолчанию) максимально быстрый переход по partnerUrl без повторного ввода ПДн
@@ -1680,15 +1709,16 @@
     // 3. АКТУАЛЬНАЯ СТАВКА ДОХОДА В ДЕНЬ ИЗ ВКЛАДКИ «УСЛОВИЯ» В ЛК (меняется в одном месте!)
     dailyIncomeMax: 3400,
 
-    // 4. КНОПКА «ЗАДАТЬ ВОПРОС В TELEGRAM» (заглушка; если оставить "", кнопка скроется)
-    supportTelegramUrl: "https://t.me/YOUR_TELEGRAM_USERNAME",
+    // 4. КНОПКА «ЗАДАТЬ ВОПРОС В TELEGRAM» (если оставить "", кнопка скроется)
+    supportTelegramUrl: "https://t.me/petrdobrev",
 
     // 5. ЯЗЫКОВЫЕ НАСТРОЙКИ
     defaultLang: "ru",      // "ru" | "ky" | "uz" | "tg"
     autoDetectLang: true,
 
     // 6. РЕКВИЗИТЫ И СТРАНИЦА ПОЛИТИКИ КОНФИДЕНЦИАЛЬНОСТИ
-    companyRequisites: "ИП Иванов И.И. • ИНН 000000000000 • ОГРНИП 000000000000000 • support@example.ru",
+    companyRequisites: "СЗ Добрев П.С. • ИНН 253609325618",
+    contactEmail: "p.dobrev0702@yandex.ru",
     privacyPageUrl: "./privacy/index.html",
 
     // 7. ССЫЛКИ НА 4 ОПТИМИЗИРОВАННЫХ WEBP-ФОТО (загрузите assets/webp/*.webp в Tilda и вставьте URL)
@@ -2188,9 +2218,18 @@
   var currentHours = 8;
   var urlCity = "";
 
-  // 1. Реквизиты и ссылка на /privacy
+  // 1. Реквизиты, e-mail и ссылка на /privacy
   var reqEl = document.getElementById("cp-requisites");
   if (reqEl && CP_CONFIG.companyRequisites) reqEl.textContent = CP_CONFIG.companyRequisites;
+  var mailEl = document.getElementById("cp-footer-email");
+  if (mailEl) {
+    if (CP_CONFIG.contactEmail) {
+      mailEl.setAttribute("href", "mailto:" + CP_CONFIG.contactEmail);
+      mailEl.setAttribute("title", CP_CONFIG.contactEmail);
+    } else {
+      mailEl.style.display = "none";
+    }
+  }
 
   var privacyUrl = CP_CONFIG.privacyPageUrl || "/privacy";
   ["cp-footer-privacy-link", "cp-consent-privacy-link"].forEach(function(id) {
@@ -2220,7 +2259,7 @@
   }
   captureAndGetUtm();
 
-  // 3. Безопасная сборка партнёрской ссылки через new URL() без перезатирания базовых параметров
+  // 3. Безопасная сборка партнёрской ссылки через new URL() без перезатирания user_invite_code / advertisement_campaign
   function buildPartnerUrl() {
     var base = CP_CONFIG.partnerUrl || "";
     if (!base || base.indexOf("ВАША-ПАРТНЕРСКАЯ-ССЫЛКА") !== -1) return base;
@@ -2231,7 +2270,9 @@
         utm.utm_content = "lang_" + currentLang + "_" + currentMode;
       }
       Object.keys(utm).forEach(function(k) {
-        if (!u.searchParams.has(k) && utm[k]) {
+        if (!utm[k]) return;
+        var existing = u.searchParams.get(k);
+        if (!u.searchParams.has(k) || (k === "utm_content" && (!existing || existing === "blank"))) {
           u.searchParams.set(k, utm[k]);
         }
       });

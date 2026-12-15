@@ -604,28 +604,33 @@
     color: #66DCFF;
   }
 
-  /* Блок 3: Преимущества (компактно, без пустых зон) */
-  #cp-landing .cp-benefits-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  /* Блок 3: Преимущества (сетка 3×3 на десктопе, чистые горизонтальные строки на мобильном) */
+  #cp-landing .cp-benefits-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
   #cp-landing .cp-benefit-card {
     background: #FFFFFF;
     border: 1px solid var(--cp-border);
     border-radius: var(--cp-radius-md);
-    padding: 18px;
+    padding: 20px;
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
     display: flex;
-    flex-direction: column;
-    gap: 10px;
+    align-items: flex-start;
+    gap: 14px;
   }
   #cp-landing .cp-benefit-card:hover { border-color: #96DAF7; box-shadow: var(--cp-shadow); }
-  #cp-landing .cp-benefit-head {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+  #cp-landing .cp-benefit-card.is-featured {
+    background: linear-gradient(135deg, #E8F7FE 0%, #F4FBFF 100%);
+    border: 1.5px solid #A8E0F9;
+  }
+  #cp-landing .cp-benefit-card.is-hero {
+    background: linear-gradient(135deg, #00A8E8 0%, #0082C8 100%);
+    border-color: transparent;
+    color: #FFFFFF;
+    box-shadow: 0 10px 26px rgba(0, 152, 220, 0.28);
   }
   #cp-landing .cp-benefit-ico {
-    width: 40px;
-    height: 40px;
-    border-radius: 11px;
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
     background: var(--cp-accent-soft);
     color: var(--cp-accent);
     display: flex;
@@ -633,8 +638,14 @@
     justify-content: center;
     flex-shrink: 0;
   }
-  #cp-landing .cp-benefit-title { font-size: 16px; font-weight: 800; line-height: 1.25; }
+  #cp-landing .cp-benefit-card.is-hero .cp-benefit-ico {
+    background: rgba(255, 255, 255, 0.20);
+    color: #FFFFFF;
+  }
+  #cp-landing .cp-benefit-text { min-width: 0; }
+  #cp-landing .cp-benefit-title { font-size: 16px; font-weight: 800; line-height: 1.25; margin-bottom: 4px; text-wrap: balance; }
   #cp-landing .cp-benefit-desc { font-size: 14px; color: var(--cp-muted); line-height: 1.45; }
+  #cp-landing .cp-benefit-card.is-hero .cp-benefit-desc { color: rgba(255, 255, 255, 0.92); }
 
   /* Блок 4: 3 простых этапа + Памятка доходимости */
   #cp-landing .cp-stages-grid {
@@ -1079,12 +1090,11 @@
     #cp-landing .cp-format-title { font-size: 22px; }
     #cp-landing .cp-format-desc { font-size: 14px; }
 
-    #cp-landing .cp-benefits-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    #cp-landing .cp-benefit-card { padding: 13px 12px; gap: 8px; }
-    #cp-landing .cp-benefit-head { flex-direction: column; align-items: flex-start; gap: 8px; }
-    #cp-landing .cp-benefit-ico { width: 34px; height: 34px; border-radius: 9px; }
-    #cp-landing .cp-benefit-title { font-size: 14px; }
-    #cp-landing .cp-benefit-desc { font-size: 12.5px; line-height: 1.4; }
+    #cp-landing .cp-benefits-grid { grid-template-columns: 1fr; gap: 10px; }
+    #cp-landing .cp-benefit-card { padding: 13px 14px; align-items: center; gap: 14px; }
+    #cp-landing .cp-benefit-ico { width: 46px; height: 46px; border-radius: 13px; }
+    #cp-landing .cp-benefit-title { font-size: 14.5px; margin-bottom: 3px; }
+    #cp-landing .cp-benefit-desc { font-size: 13px; line-height: 1.38; }
 
     #cp-landing .cp-calc-box { padding: 20px 16px; }
     #cp-landing .cp-calc-res-val { font-size: 28px; }
@@ -1322,64 +1332,94 @@
       </div>
 
       <div class="cp-benefits-grid">
-        <div class="cp-benefit-card">
-          <div class="cp-benefit-head">
-            <div class="cp-benefit-ico" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-            </div>
-            <h3 class="cp-benefit-title" data-i18n="ben1_title">Еженедельные / ежедневные выплаты</h3>
+        <div class="cp-benefit-card is-hero">
+          <div class="cp-benefit-ico" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 12h6M12 9v6"/></svg>
           </div>
-          <p class="cp-benefit-desc" data-i18n="ben1_desc">Вознаграждение за выполненные заказы перечисляется на вашу банковскую карту (в выходные переводы не отправляются).</p>
+          <div class="cp-benefit-text">
+            <h3 class="cp-benefit-title" data-i18n="ben1_title">Гарантированная выплата на&nbsp;слоте</h3>
+            <p class="cp-benefit-desc" data-i18n="ben1_desc">Минимальное вознаграждение начисляется, даже если на&nbsp;слоте нет заказов.</p>
+          </div>
+        </div>
+
+        <div class="cp-benefit-card is-featured">
+          <div class="cp-benefit-ico" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>
+          </div>
+          <div class="cp-benefit-text">
+            <h3 class="cp-benefit-title" data-i18n="ben2_title">100%&nbsp;чаевых — ваши</h3>
+            <p class="cp-benefit-desc" data-i18n="ben2_desc">Все чаевые от&nbsp;клиентов полностью остаются курьеру без&nbsp;комиссий.</p>
+          </div>
+        </div>
+
+        <div class="cp-benefit-card is-featured">
+          <div class="cp-benefit-ico" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/></svg>
+          </div>
+          <div class="cp-benefit-text">
+            <h3 class="cp-benefit-title" data-i18n="ben3_title">Бонусная программа</h3>
+            <p class="cp-benefit-desc" data-i18n="ben3_desc">Доплаты за&nbsp;количество заказов, часы пик и&nbsp;слоты в&nbsp;выходные.</p>
+          </div>
         </div>
 
         <div class="cp-benefit-card">
-          <div class="cp-benefit-head">
-            <div class="cp-benefit-ico" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-            </div>
-            <h3 class="cp-benefit-title" data-i18n="ben2_title">Свободное расписание</h3>
+          <div class="cp-benefit-ico" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
           </div>
-          <p class="cp-benefit-desc" data-i18n="ben2_desc">Вы сами выбираете слоты утром, днём, вечером или по выходным — удобно совмещать с учёбой или другими делами.</p>
+          <div class="cp-benefit-text">
+            <h3 class="cp-benefit-title" data-i18n="ben4_title">Повышенные коэффициенты</h3>
+            <p class="cp-benefit-desc" data-i18n="ben4_desc">В&nbsp;периоды высокого спроса вознаграждение за&nbsp;заказ увеличивается.</p>
+          </div>
         </div>
 
         <div class="cp-benefit-card">
-          <div class="cp-benefit-head">
-            <div class="cp-benefit-ico" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            </div>
-            <h3 class="cp-benefit-title" data-i18n="ben3_title">Район на выбор</h3>
+          <div class="cp-benefit-ico" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
           </div>
-          <p class="cp-benefit-desc" data-i18n="ben3_desc">Выполняйте заказы в удобной части города — рядом с домом, университетом или там, где выше спрос.</p>
+          <div class="cp-benefit-text">
+            <h3 class="cp-benefit-title" data-i18n="ben5_title">Доплаты за&nbsp;вес 10–15&nbsp;кг</h3>
+            <p class="cp-benefit-desc" data-i18n="ben5_desc">За&nbsp;тяжёлые заказы начисляется дополнительная выплата.</p>
+          </div>
         </div>
 
         <div class="cp-benefit-card">
-          <div class="cp-benefit-head">
-            <div class="cp-benefit-ico" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-            </div>
-            <h3 class="cp-benefit-title" data-i18n="ben4_title">Термосумка в офисе — 0 ₽</h3>
+          <div class="cp-benefit-ico" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
           </div>
-          <p class="cp-benefit-desc" data-i18n="ben4_desc">Термосумку и экипировку выдадут в офисе без предоплаты после короткой активации в Telegram-боте.</p>
+          <div class="cp-benefit-text">
+            <h3 class="cp-benefit-title" data-i18n="ben6_title">Компенсация ожидания</h3>
+            <p class="cp-benefit-desc" data-i18n="ben6_desc">До&nbsp;20&nbsp;минут ожидания в&nbsp;ресторане включаются в&nbsp;выплату.</p>
+          </div>
         </div>
 
         <div class="cp-benefit-card">
-          <div class="cp-benefit-head">
-            <div class="cp-benefit-ico" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
-            </div>
-            <h3 class="cp-benefit-title" data-i18n="ben5_title">Опыт не требуется</h3>
+          <div class="cp-benefit-ico" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
           </div>
-          <p class="cp-benefit-desc" data-i18n="ben5_desc">Приложение Яндекс Про само подскажет понятный маршрут от ресторана или магазина до получателя.</p>
+          <div class="cp-benefit-text">
+            <h3 class="cp-benefit-title" data-i18n="ben7_title">Свободное расписание</h3>
+            <p class="cp-benefit-desc" data-i18n="ben7_desc">Вы&nbsp;сами выбираете время и&nbsp;длительность слотов.</p>
+          </div>
         </div>
 
         <div class="cp-benefit-card">
-          <div class="cp-benefit-head">
-            <div class="cp-benefit-ico" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-            </div>
-            <h3 class="cp-benefit-title" data-i18n="ben6_title">Оформление и помощь</h3>
+          <div class="cp-benefit-ico" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
           </div>
-          <p class="cp-benefit-desc" data-i18n="ben6_desc">Оператор в Telegram подскажет подходящий формат (самозанятость или партнёрский парк) и поможет выбрать первый слот.</p>
+          <div class="cp-benefit-text">
+            <h3 class="cp-benefit-title" data-i18n="ben8_title">Страхование&nbsp;24/7</h3>
+            <p class="cp-benefit-desc" data-i18n="ben8_desc">Во&nbsp;время доставок и&nbsp;в&nbsp;личное время — расходы покрывают сервис и&nbsp;страховая.</p>
+          </div>
+        </div>
+
+        <div class="cp-benefit-card">
+          <div class="cp-benefit-ico" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 8h14M6 8l-2 6h4l-2-6zM18 8l-2 6h4l-2-6z"/></svg>
+          </div>
+          <div class="cp-benefit-text">
+            <h3 class="cp-benefit-title" data-i18n="ben9_title">Юридическая поддержка</h3>
+            <p class="cp-benefit-desc" data-i18n="ben9_desc">До&nbsp;трёх бесплатных консультаций каждый месяц.</p>
+          </div>
         </div>
       </div>
     </div>
@@ -1781,20 +1821,26 @@
       format3_tag: "Комфорт в любую погоду", format3_title: "На автомобиле",
       format3_desc: "Комфортные маршруты в любую погоду, крупные заказы и максимум доставок за день.",
       format_choose: "Выбрать этот формат",
-      benefits_title: "Почему выбирают подключение к партнёру",
-      benefits_desc: "Прозрачные условия без скрытых взносов и живая помощь до первого выполненного заказа.",
-      ben1_title: "Еженедельные / ежедневные выплаты",
-      ben1_desc: "Вознаграждение за выполненные заказы перечисляется на вашу банковскую карту (в выходные переводы не отправляются).",
-      ben2_title: "Свободное расписание",
-      ben2_desc: "Вы сами выбираете слоты утром, днём, вечером или по выходным — удобно совмещать с учёбой или другими делами.",
-      ben3_title: "Район на выбор",
-      ben3_desc: "Выполняйте заказы в удобной части города — рядом с домом, университетом или там, где выше спрос.",
-      ben4_title: "Термосумка в офисе — 0 ₽",
-      ben4_desc: "Термосумку и экипировку выдадут в офисе без предоплаты после короткой активации в Telegram-боте.",
-      ben5_title: "Опыт не требуется",
-      ben5_desc: "Приложение Яндекс Про само подскажет понятный маршрут от ресторана или магазина до получателя.",
-      ben6_title: "Оформление и помощь",
-      ben6_desc: "Оператор в Telegram подскажет подходящий формат (самозанятость или партнёрский парк) и поможет выбрать первый слот.",
+      benefits_title: "Преимущества сотрудничества",
+      benefits_desc: "Доплаты, бонусы, страхование и защита на каждом слоте.",
+      ben1_title: "Гарантированная выплата на\u00A0слоте",
+      ben1_desc: "Минимальное вознаграждение начисляется, даже если на\u00A0слоте нет заказов.",
+      ben2_title: "100%\u00A0чаевых — ваши",
+      ben2_desc: "Все чаевые от\u00A0клиентов полностью остаются курьеру без\u00A0комиссий.",
+      ben3_title: "Бонусная программа",
+      ben3_desc: "Доплаты за\u00A0количество заказов, часы пик и\u00A0слоты в\u00A0выходные.",
+      ben4_title: "Повышенные коэффициенты",
+      ben4_desc: "В\u00A0периоды высокого спроса вознаграждение за\u00A0заказ увеличивается.",
+      ben5_title: "Доплаты за\u00A0вес 10–15\u00A0кг",
+      ben5_desc: "За\u00A0тяжёлые заказы начисляется дополнительная выплата.",
+      ben6_title: "Компенсация ожидания",
+      ben6_desc: "До\u00A020\u00A0минут ожидания в\u00A0ресторане включаются в\u00A0выплату.",
+      ben7_title: "Свободное расписание",
+      ben7_desc: "Вы\u00A0сами выбираете время и\u00A0длительность слотов.",
+      ben8_title: "Страхование\u00A024/7",
+      ben8_desc: "Во\u00A0время доставок и\u00A0в\u00A0личное время — расходы покрывают сервис и\u00A0страховая.",
+      ben9_title: "Юридическая поддержка",
+      ben9_desc: "До\u00A0трёх бесплатных консультаций каждый месяц.",
       steps_title: "3 простых этапа до первых выплат",
       steps_desc: "Весь путь от онлайн-регистрации до первого заказа занимает 1–2 дня.",
       stage1_time: "10 мин сейчас", stage1_title: "Онлайн-анкета и Telegram-бот",
@@ -1897,20 +1943,26 @@
       format3_tag: "Ар кандай аба ырайында", format3_title: "Унаа менен",
       format3_desc: "Ыңгайлуу каттамдар, чоң буйрутмалар жана күнүнө көбүрөөк жеткирүү.",
       format_choose: "Ушул форматты тандоо",
-      benefits_title: "Эмне үчүн өнөктөшкө кошулууну тандашат",
-      benefits_desc: "Ачык-айкын шарттар, алдын ала төлөмсүз жана биринчи буйрутмага чейин тирүү колдоо.",
-      ben1_title: "Жумалык / күнүмдүк төлөмдөр",
-      ben1_desc: "Аткарылган буйрутмалар үчүн сый акы картаңызга түшөт (дем алыш күндөрү которуулар жөнөтүлбөйт).",
-      ben2_title: "Эркин расписание",
-      ben2_desc: "Слотторду эртең менен, түштө, кечинде же дем алышта өзүңүз тандайсыз.",
-      ben3_title: "Районду өзүңүз тандайсыз",
-      ben3_desc: "Үйүңүзгө, окуу жайга жакын же суроо-талап жогору райондо буйрутма аткарыңыз.",
-      ben4_title: "Офистен термосумка — 0 ₽",
-      ben4_desc: "Telegram-боттогу кыска активдештирүүдөн кийин офистен термосумка акысыз берилет.",
-      ben5_title: "Тажрыйба талап кылынбайт",
-      ben5_desc: "Яндекс Про тиркемеси ресторандан кардарга чейинки багытты өзү көрсөтөт.",
-      ben6_title: "Расмий катталуу жана колдоо",
-      ben6_desc: "Telegram оператору ыңгайлуу форматты (самозанятость же өнөктөш парк) айтып, биринчи слотту тандоого жардам берет.",
+      benefits_title: "Кызматташуунун артыкчылыктары",
+      benefits_desc: "Ар бир слотто кошумча төлөмдөр, бонустар жана коргоо.",
+      ben1_title: "Слотто кепилденген төлөм",
+      ben1_desc: "Слотто буйрутма болбосо да минималдуу сый акы эсептелет.",
+      ben2_title: "Чай пулу 100% сиздики",
+      ben2_desc: "Кардарлардын бардык чай пулу комиссиясыз курьерде калат.",
+      ben3_title: "Бонустук программа",
+      ben3_desc: "Буйрутмалардын саны, эң жогорку сааттар жана дем алыш слоттору үчүн кошумча төлөмдөр.",
+      ben4_title: "Жогорку коэффициенттер",
+      ben4_desc: "Суроо-талап жогору маалда ар бир буйрутма үчүн сый акы өсөт.",
+      ben5_title: "10–15\u00A0кг салмак үчүн кошумча төлөм",
+      ben5_desc: "Оор буйрутмалар үчүн кошумча төлөм каралган.",
+      ben6_title: "Күтүү үчүн компенсация",
+      ben6_desc: "Ресторанда 20\u00A0мүнөткө чейин күтүү төлөмгө кошулат.",
+      ben7_title: "Эркин расписание",
+      ben7_desc: "Слоттордун убактысын жана узактыгын өзүңүз тандайсыз.",
+      ben8_title: "Камсыздандыруу\u00A024/7",
+      ben8_desc: "Жеткирүү учурунда жана жеке убакытта — чыгымдарды кызмат жана камсыздандыруу компаниясы жабат.",
+      ben9_title: "Юридикалык колдоо",
+      ben9_desc: "Ар айда үчкө чейин акысыз консультация.",
       steps_title: "Алгачкы төлөмдөргө чейин 3 жөнөкөй кадам",
       steps_desc: "Катталуудан биринчи буйрутмага чейин 1–2 күн гана кетет.",
       stage1_time: "азыр 10 мүн", stage1_title: "Онлайн-анкета жана Telegram-бот",
@@ -2013,20 +2065,26 @@
       format3_tag: "Har qanday ob-havoda", format3_title: "Avtomobilda",
       format3_desc: "Qulay yo‘nalishlar, yirik buyurtmalar va kuniga ko‘proq yetkazib berish.",
       format_choose: "Shu formatni tanlash",
-      benefits_title: "Nega hamkorga ulanishni tanlashadi",
-      benefits_desc: "Shaffof shartlar, yashirin to‘lovlarsiz va birinchi buyurtmagacha jonli yordam.",
-      ben1_title: "Haftalik / kunlik to‘lovlar",
-      ben1_desc: "Bajarilgan buyurtmalar uchun mukofot bank kartangizga tushadi (dam olish kunlari o‘tkazmalar yuborilmaydi).",
-      ben2_title: "Erkin jadval",
-      ben2_desc: "Ertalab, kunduzi, kechqurun yoki dam olish kunlari — slotlarni o‘zingiz tanlaysiz.",
-      ben3_title: "Tuman tanlash",
-      ben3_desc: "Uy, universitet yaqinida yoki talab yuqori tumanda buyurtma bajaring.",
-      ben4_title: "Ofisda termosumka — 0 ₽",
-      ben4_desc: "Telegram-botda qisqa faollashtirishdan so‘ng ofisda termosumka bepul beriladi.",
-      ben5_title: "Tajriba talab qilinmaydi",
-      ben5_desc: "Яндекс Про ilovasi restorandan mijozgacha bo‘lgan yo‘nalishni o‘zi ko‘rsatadi.",
-      ben6_title: "Rasmiy ulanish va yordam",
-      ben6_desc: "Telegram operatori sizga mos usulni (самозанятость yoki hamkor park) aytib, birinchi slotni tanlashda yordam beradi.",
+      benefits_title: "Hamkorlik afzalliklari",
+      benefits_desc: "Har bir slotda qo‘shimcha to‘lovlar, bonuslar va sug‘urta himoyasi.",
+      ben1_title: "Slotda kafolatlangan to‘lov",
+      ben1_desc: "Slotda buyurtma bo‘lmasa ham minimal mukofot hisoblanadi.",
+      ben2_title: "Choypulining 100% sizniki",
+      ben2_desc: "Mijozlar qoldirgan barcha choypuli komissiyasiz kuryerga qoladi.",
+      ben3_title: "Bonus dasturi",
+      ben3_desc: "Buyurtmalar soni, tig‘iz soatlar va dam olish kunlari slotlari uchun qo‘shimcha to‘lovlar.",
+      ben4_title: "Yuqori koeffitsiyentlar",
+      ben4_desc: "Talab yuqori paytlarda har bir buyurtma uchun mukofot oshadi.",
+      ben5_title: "10–15\u00A0kg vazn uchun qo‘shimcha to‘lov",
+      ben5_desc: "Og‘ir buyurtmalar uchun alohida qo‘shimcha to‘lov beriladi.",
+      ben6_title: "Kutish uchun kompensatsiya",
+      ben6_desc: "Restoranda 20\u00A0daqiqagacha kutish to‘lovga qo‘shiladi.",
+      ben7_title: "Erkin jadval",
+      ben7_desc: "Slotlar vaqti va davomiyligini o‘zingiz tanlaysiz.",
+      ben8_title: "24/7 sug‘urta himoyasi",
+      ben8_desc: "Yetkazib berish paytida va shaxsiy vaqtda — barcha xarajatlar xizmat va sug‘urta kompaniyasi hisobidan.",
+      ben9_title: "Yuridik yordam",
+      ben9_desc: "Har oyda uchtgacha bepul konsultatsiya.",
       steps_title: "Ilk to‘lovlargacha 3 oddiy bosqich",
       steps_desc: "Onlayn ro‘yxatdan o‘tishdan birinchi buyurtmagacha 1–2 kun ketadi.",
       stage1_time: "hozir 10 daq", stage1_title: "Onlayn anketa va Telegram-bot",
@@ -2129,20 +2187,26 @@
       format3_tag: "Дар ҳар обу ҳаво", format3_title: "Бо автомобил",
       format3_desc: "Хатсайрҳои бароҳат, фармоишҳои калон ва расонидани бештар дар як рӯз.",
       format_choose: "Интихоби ин формат",
-      benefits_title: "Чаро пайвастшавӣ ба шарикро интихоб мекунанд",
-      benefits_desc: "Шартҳои шаффоф бе пардохтҳои пинҳонӣ ва кумаки зинда то фармоиши аввал.",
-      ben1_title: "Пардохтҳои ҳарҳафтаина / ҳаррӯза",
-      ben1_desc: "Мукофотпулӣ ба корти бонкии шумо мегузарад (рӯзҳои истироҳат интиқол фиристода намешавад).",
-      ben2_title: "Ҷадвали озод",
-      ben2_desc: "Слотҳоро субҳ, рӯз, бегоҳ ё рӯзҳои истироҳат худатон интихоб мекунед.",
-      ben3_title: "Интихоби ноҳия",
-      ben3_desc: "Дар наздикии хона, донишгоҳ ё ноҳияи серталаб фармоиш иҷро кунед.",
-      ben4_title: "Термосумка дар офис — 0 ₽",
-      ben4_desc: "Пас аз фаъолсозии кӯтоҳ дар Telegram-бот термосумка дар офис ройгон дода мешавад.",
-      ben5_title: "Таҷриба талаб намешавад",
-      ben5_desc: "Барномаи Яндекс Про худаш роҳро аз тарабхона то гиранда нишон медиҳад.",
-      ben6_title: "Барасмиятдарории расмӣ ва кумак",
-      ben6_desc: "Оператор дар Telegram варианти мувофиқро (самозанятость ё парки шарикӣ) мефаҳмонад ва дар интихоби слоти аввал кумак мекунад.",
+      benefits_title: "Афзалиятҳои ҳамкорӣ",
+      benefits_desc: "Иловапулиҳо, бонусҳо ва суғурта дар ҳар як слот.",
+      ben1_title: "Пардохти кафолатнок дар слот",
+      ben1_desc: "Ҳатто бе фармоиш дар слот мукофотпулии ҳадди ақал ҳисоб мешавад.",
+      ben2_title: "100% чойпулӣ — аз они шумо",
+      ben2_desc: "Тамоми чойпулии муштариён бе комиссия ба курьер мемонад.",
+      ben3_title: "Барномаи бонусӣ",
+      ben3_desc: "Иловапулиҳо барои шумораи фармоишҳо, соатҳои серталаб ва слотҳои рӯзҳои истироҳат.",
+      ben4_title: "Коэффитсиентҳои баланд",
+      ben4_desc: "Дар вақти талаботи зиёд мукофотпулӣ барои фармоиш меафзояд.",
+      ben5_title: "Иловапулӣ барои вазни 10–15\u00A0кг",
+      ben5_desc: "Барои фармоишҳои вазнин пардохти иловагӣ пешбинӣ шудааст.",
+      ben6_title: "Ҷуброни интизорӣ",
+      ben6_desc: "То 20\u00A0дақиқа интизорӣ дар тарабхона ба пардохт дохил мешавад.",
+      ben7_title: "Ҷадвали озод",
+      ben7_desc: "Вақт ва давомнокии слотҳоро худатон интихоб мекунед.",
+      ben8_title: "Суғуртаи\u00A024/7",
+      ben8_desc: "Дар вақти расонидан ва вақти шахсӣ — хароҷотро хизматрасонӣ ва ширкати суғурта мепӯшонанд.",
+      ben9_title: "Дастгирии ҳуқуқӣ",
+      ben9_desc: "То се машварати ройгон ҳар моҳ.",
       steps_title: "3 марҳилаи одӣ то пардохтҳои аввал",
       steps_desc: "Тамоми роҳ аз сабти ном то фармоиши аввал 1–2 рӯз мегирад.",
       stage1_time: "ҳозир 10 дақ", stage1_title: "Пурсишномаи онлайн ва Telegram-бот",

@@ -1284,6 +1284,87 @@
     .cp-exit-micro { font-size: 11px; margin-top: 9px; }
   }
 
+
+  /* Визуальная иерархия CTA (регистрация — главный акцент, Telegram — компактнее) + отступы Exit-Intent */
+  #cp-landing .cp-hero-actions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 11px;
+  }
+  #cp-landing .cp-hero-actions .cp-btn-primary {
+    min-height: 62px;
+    padding: 18px 36px;
+    font-size: 18px;
+    min-width: 340px;
+    width: 100%;
+    max-width: 440px;
+    border-radius: 15px;
+    box-shadow: 0 12px 28px rgba(0, 168, 232, 0.38);
+  }
+  #cp-landing .cp-hero-actions .cp-btn-tg {
+    min-height: 40px;
+    padding: 8px 16px;
+    font-size: 13.5px;
+    font-weight: 700;
+    border-radius: 11px;
+    color: #475569;
+  }
+  #cp-landing .cp-final-btns {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    max-width: 460px;
+  }
+  #cp-landing .cp-final-btns .cp-btn-primary {
+    min-height: 62px;
+    padding: 18px 40px;
+    font-size: 18.5px;
+    min-width: 340px;
+    width: 100%;
+    max-width: 420px;
+    border-radius: 15px;
+    box-shadow: 0 14px 32px rgba(0, 168, 232, 0.44);
+  }
+  #cp-landing .cp-final-btns .cp-btn-tg-dark {
+    min-height: 40px;
+    padding: 8px 18px;
+    font-size: 13.5px;
+    font-weight: 600;
+    border-radius: 11px;
+    opacity: 0.88;
+  }
+  #cp-landing .cp-exit-card .cp-exit-badge { margin: 0 0 14px !important; }
+  #cp-landing .cp-exit-card .cp-exit-title { margin: 0 0 14px !important; line-height: 1.24 !important; }
+  #cp-landing .cp-exit-card .cp-exit-sub { margin: 0 0 22px !important; line-height: 1.55 !important; }
+  #cp-landing .cp-exit-card .cp-exit-chips { margin: 0 0 20px !important; }
+  @media (max-width: 640px) {
+    #cp-landing .cp-hero-actions .cp-btn-primary,
+    #cp-landing .cp-final-btns .cp-btn-primary {
+      min-width: 0;
+      width: 100%;
+      max-width: 100%;
+      min-height: 58px;
+      font-size: 17px;
+      padding: 16px 24px;
+    }
+    #cp-landing .cp-hero-actions .cp-btn-tg {
+      width: auto;
+      min-height: 38px;
+      font-size: 13px;
+      padding: 8px 14px;
+    }
+    #cp-landing .cp-final-btns .cp-btn-tg-dark {
+      width: auto;
+      min-height: 38px;
+      font-size: 13px;
+      padding: 8px 16px;
+    }
+    #cp-landing .cp-exit-card .cp-exit-badge { margin: 0 0 10px !important; }
+    #cp-landing .cp-exit-card .cp-exit-title { margin: 0 0 10px !important; }
+    #cp-landing .cp-exit-card .cp-exit-sub { margin: 0 0 16px !important; }
+    #cp-landing .cp-exit-card .cp-exit-chips { margin: 0 0 16px !important; }
+  }
+
 </style>
 
 <div id="cp-landing">

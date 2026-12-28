@@ -91,21 +91,6 @@
     ym(115109185, "init", { clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:true });
   </script>
   <noscript><div><img src="https://mc.yandex.ru/watch/115109185" style="position:absolute;left:-9999px;" alt="" /></div></noscript>
-
-  <!--
-  === VK PIXEL / TOP.MAIL.RU (раскомментируйте и вставьте свой ID; этот же ID укажите в CP_CONFIG.vkPixelId) ===
-  <script type="text/javascript">
-    var _tmr = window._tmr || (window._tmr = []);
-    _tmr.push({id: "3500000", type: "pageView", start: (new Date()).getTime()});
-    (function (d, w, id) {
-      if (d.getElementById(id)) return;
-      var ts = d.createElement("script"); ts.type = "text/javascript"; ts.async = true; ts.id = id;
-      ts.src = "https://top-fwz1.mail.ru/js/code.js";
-      var f = function () {var s = d.getElementsByTagName("script")[0]; s.parentNode.insertBefore(ts, s);};
-      if (w.opera == "[object Opera]") { d.addEventListener("DOMContentLoaded", f, false); } else { f(); }
-    })(document, window, "tmr-code");
-  </script>
-  -->
 </head>
 <body style="margin:0; padding:0; background:#FFFFFF;">
 <!-- ==========================================================================
@@ -511,6 +496,23 @@
     margin-top: 4px;
     line-height: 1.35;
   }
+  #cp-landing a.cp-hero-chip {
+    pointer-events: auto;
+    cursor: pointer;
+    text-decoration: none;
+    display: block;
+    transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+  }
+  #cp-landing a.cp-hero-chip:hover {
+    transform: translateY(-2px);
+    background: rgba(15, 22, 32, 0.92);
+    border-color: rgba(0, 168, 232, 0.72);
+  }
+  #cp-landing a.cp-hero-chip .cp-hero-chip-title::after {
+    content: " \2197";
+    font-size: 13px;
+    opacity: 0.85;
+  }
 
   /* Блок 2: Калькулятор + Форматы */
   #cp-landing .cp-calc-box {
@@ -578,6 +580,27 @@
     letter-spacing: -0.02em;
   }
   #cp-landing .cp-calc-res-note { font-size: 12px; color: var(--cp-muted); line-height: 1.45; margin-bottom: 6px; }
+  #cp-landing .cp-calc-result { transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease; }
+  #cp-landing .cp-calc-result.is-updated {
+    border-color: var(--cp-accent);
+    box-shadow: 0 0 0 3px rgba(0, 168, 232, 0.16);
+    background: #FFFFFF;
+  }
+  #cp-landing .cp-calc-tg-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 2px;
+    padding: 8px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--cp-accent-dark);
+    text-decoration: none;
+    border-radius: 10px;
+    transition: background 0.15s ease;
+  }
+  #cp-landing .cp-calc-tg-link:hover { background: var(--cp-accent-soft); }
 
   #cp-landing .cp-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 
@@ -1465,10 +1488,10 @@
               <div class="cp-hero-chip-title" data-i18n="hero_float_title">Офистен термосумка — 0 ₽</div>
               <div class="cp-hero-chip-sub" data-i18n="hero_float_sub">Чыгымсыз жана комиссиясыз баштоо</div>
             </div>
-            <div class="cp-hero-chip">
+            <a class="cp-hero-chip" href="#" data-cp-tg target="_blank" rel="noopener noreferrer">
               <div class="cp-hero-chip-title" data-i18n="hero_chip2_title">Telegram колдоо</div>
               <div class="cp-hero-chip-sub" data-i18n="hero_chip2_sub">Оператор ар бир кадамда жардам берет</div>
-            </div>
+            </a>
           </div>
         </div>
       </div>
@@ -1496,6 +1519,7 @@
           <div>
             <span class="cp-calc-label" data-i18n="calc_hours_lbl">2. Күнүнө слот узактыгы</span>
             <div class="cp-seg-row-4" role="group" aria-label="Часы в день">
+              <button type="button" class="cp-seg-btn" data-calc-hours="2" data-i18n="hours_2">2 ч</button>
               <button type="button" class="cp-seg-btn" data-calc-hours="4" data-i18n="hours_4">4 с</button>
               <button type="button" class="cp-seg-btn" data-calc-hours="6" data-i18n="hours_6">6 с</button>
               <button type="button" class="cp-seg-btn is-active" data-calc-hours="8" data-i18n="hours_8">8 с</button>
@@ -1509,6 +1533,10 @@
           <div class="cp-calc-res-val cp-num" id="cp-calc-val">до 2 400 ₽</div>
           <div class="cp-calc-res-note" data-i18n="calc_res_note">Шаарга, суроо-талапка жана аткарылган буйрутмалардын санына жараша болот.</div>
           <button type="button" class="cp-btn cp-btn-primary cp-btn-full" data-cp-cta="click_calc_cta" data-i18n="calc_cta">Ушул формат менен кошулуу</button>
+          <a href="#" class="cp-calc-tg-link" data-cp-tg target="_blank" rel="noopener noreferrer">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+            <span data-i18n="btn_tg">Задать вопрос в Telegram</span>
+          </a>
         </div>
       </div>
 
@@ -2069,7 +2097,7 @@
       formats_desc: "Выберите удобный способ передвижения и сколько часов готовы уделять доставкам — слоты можно менять в любой день.",
       calc_mode_lbl: "1. Способ передвижения",
       calc_hours_lbl: "2. Длительность слотов в день",
-      hours_4: "4 ч", hours_6: "6 ч", hours_8: "8 ч", hours_10: "10 ч",
+      hours_2: "2 ч", hours_4: "4 ч", hours_6: "6 ч", hours_8: "8 ч", hours_10: "10 ч",
       calc_res_lbl: "Ориентир вознаграждения за день",
       calc_res_fmt: "до {amount} ₽",
       calc_res_note: "Зависит от города, спроса и числа выполненных заказов в слоте.",
@@ -2191,7 +2219,7 @@
       formats_desc: "Жүрүү ыкмасын жана күнүнө канча саат бөлөрүңүздү тандаңыз — слотторду каалаган күнү өзгөртсө болот.",
       calc_mode_lbl: "1. Жүрүү ыкмасы",
       calc_hours_lbl: "2. Күнүнө слот узактыгы",
-      hours_4: "4 с", hours_6: "6 с", hours_8: "8 с", hours_10: "10 с",
+      hours_2: "2 с", hours_4: "4 с", hours_6: "6 с", hours_8: "8 с", hours_10: "10 с",
       calc_res_lbl: "Күнүмдүк болжолдуу сый акы",
       calc_res_fmt: "{amount} ₽ чейин",
       calc_res_note: "Шаарга, суроо-талапка жана аткарылган буйрутмалардын санына жараша болот.",
@@ -2313,7 +2341,7 @@
       formats_desc: "Harakatlanish usuli va kuniga necha soat ajratishingizni tanlang — slotlarni istalgan kuni o‘zgartirish mumkin.",
       calc_mode_lbl: "1. Harakatlanish usuli",
       calc_hours_lbl: "2. Kunlik slot davomiyligi",
-      hours_4: "4 s", hours_6: "6 s", hours_8: "8 s", hours_10: "10 s",
+      hours_2: "2 s", hours_4: "4 s", hours_6: "6 s", hours_8: "8 s", hours_10: "10 s",
       calc_res_lbl: "Kunlik taxminiy mukofot",
       calc_res_fmt: "{amount} ₽ gacha",
       calc_res_note: "Shahar, talab va slotda bajarilgan buyurtmalar soniga bog‘liq.",
@@ -2435,7 +2463,7 @@
       formats_desc: "Усули ҳаракат ва чанд соат дар як рӯз ҷудо карданатонро интихоб кунед — слотҳоро ҳар рӯз иваз кардан мумкин аст.",
       calc_mode_lbl: "1. Усули ҳаракат",
       calc_hours_lbl: "2. Давомнокии слот дар рӯз",
-      hours_4: "4 с", hours_6: "6 с", hours_8: "8 с", hours_10: "10 с",
+      hours_2: "2 с", hours_4: "4 с", hours_6: "6 с", hours_8: "8 с", hours_10: "10 с",
       calc_res_lbl: "Мукофотпулии тахминӣ дар рӯз",
       calc_res_fmt: "то {amount} ₽",
       calc_res_note: "Аз шаҳр, талабот ва шумораи фармоишҳои иҷрошуда вобаста аст.",
@@ -2561,24 +2589,88 @@
     if (a) a.setAttribute("href", privacyUrl);
   });
 
-  // 2. Сохранение UTM/yclid/gclid/rb_clickid в sessionStorage (новый визит с метками полностью перезаписывает кеш, не смешивая кампании)
-  var UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "yclid", "gclid", "rb_clickid"];
+  // 1.1. Единая авто-инициализация VK Pixel (_tmr) строго из CP_CONFIG.vkPixelId (исключает рассинхрон ID)
+  if (CP_CONFIG.vkPixelId && Number(CP_CONFIG.vkPixelId) > 0) {
+    (function(d, w, pixelId) {
+      w._tmr = w._tmr || [];
+      w._tmr.push({ id: String(pixelId), type: "pageView", start: (new Date()).getTime() });
+      if (d.getElementById("tmr-code")) return;
+      var ts = d.createElement("script");
+      ts.type = "text/javascript"; ts.async = true; ts.id = "tmr-code";
+      ts.src = "https://top-fwz1.mail.ru/js/code.js";
+      var s = d.getElementsByTagName("script")[0];
+      if (s && s.parentNode) s.parentNode.insertBefore(ts, s);
+    })(document, window, CP_CONFIG.vkPixelId);
+  }
+
+  // 1.2. Сигналы живого пользователя, защита от бот-залпов и дублей редиректа
+  var hasHumanInput = false;
+  var maxScrollPct = 0;
+  var isRedirecting = false;
+  var rapidClickCount = 0;
+  var isSuspiciousBurst = false;
+  function sessionGoalOnce(key, ttlMs) {
+    try {
+      var prev = Number(sessionStorage.getItem(key) || "0");
+      var now = Date.now();
+      if (prev && (!ttlMs || (now - prev) < ttlMs)) return false;
+      sessionStorage.setItem(key, String(now));
+    } catch (e) {}
+    return true;
+  }
+  ["pointermove", "touchstart", "keydown"].forEach(function(evName) {
+    window.addEventListener(evName, function(e) {
+      if (!e || e.isTrusted !== false) hasHumanInput = true;
+    }, { passive: true, once: true });
+  });
+  document.addEventListener("click", function(e) {
+    if (e && e.isTrusted === false) { isSuspiciousBurst = true; return; }
+    if ((Date.now() - pageOpenedAt) < 5000) {
+      rapidClickCount += 1;
+      if (rapidClickCount > 8) isSuspiciousBurst = true;
+    }
+  }, true);
+  window.addEventListener("scroll", function() {
+    hasHumanInput = true;
+    var docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    var pct = Math.round((window.scrollY / docH) * 100);
+    if (pct > maxScrollPct) maxScrollPct = pct;
+  }, { passive: true });
+
+  // 2. Сохранение UTM/yclid/gclid/rb_clickid в localStorage + cookie на 21 день (не теряется при переходах по сайту; без utm_term)
+  var UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "yclid", "gclid", "rb_clickid"];
+  var ATTR_TTL_MS = 21 * 86400 * 1000;
+  function readAttrCookie() {
+    try {
+      var m = document.cookie.match(/(?:^|; )_cp_attr=([^;]*)/);
+      return m ? decodeURIComponent(m[1]) : "";
+    } catch (e) { return ""; }
+  }
   function captureAndGetUtm() {
     var params = new URLSearchParams(window.location.search);
     var incoming = {};
     var hasIncoming = false;
     UTM_KEYS.forEach(function(k) {
       var v = params.get(k);
-      if (v) { incoming[k] = v; hasIncoming = true; }
+      if (v) { incoming[k] = v.trim(); hasIncoming = true; }
     });
     if (hasIncoming) {
-      try { sessionStorage.setItem("cp_utm_cache", JSON.stringify(incoming)); } catch (e) {}
+      var rec = JSON.stringify({ ts: Date.now(), data: incoming });
+      try { localStorage.setItem("cp_attr_v2", rec); } catch (e) {}
+      try { document.cookie = "_cp_attr=" + encodeURIComponent(rec) + "; path=/; max-age=" + Math.round(ATTR_TTL_MS / 1000) + "; SameSite=Lax"; } catch (e) {}
       return incoming;
     }
-    try {
-      var saved = JSON.parse(sessionStorage.getItem("cp_utm_cache") || "{}");
-      if (saved && typeof saved === "object") return saved;
-    } catch (e) {}
+    var raw = "";
+    try { raw = localStorage.getItem("cp_attr_v2") || ""; } catch (e) {}
+    if (!raw) raw = readAttrCookie();
+    if (raw) {
+      try {
+        var parsed = JSON.parse(raw);
+        if (parsed && parsed.ts && (Date.now() - parsed.ts) <= ATTR_TTL_MS && parsed.data && typeof parsed.data === "object") {
+          return parsed.data;
+        }
+      } catch (e) {}
+    }
     return {};
   }
   captureAndGetUtm();
@@ -2606,20 +2698,29 @@
     }
   }
 
-  // 4. Аналитика: Яндекс.Метрика (с параметрами) + VK Pixel (_tmr)
-  function trackGoal(goalName) {
-    if (!goalName) return;
+  // 4. Аналитика: Яндекс.Метрика (с callback) + VK Pixel (_tmr)
+  function trackGoal(goalName, callback) {
+    if (!goalName) { if (callback) callback(); return; }
     var activeCity = urlCity || (quickCityInput && quickCityInput.value.trim()) || (formCityInput && formCityInput.value.trim()) || "";
     var goalParams = { lang: currentLang, mode: currentMode, city: activeCity, landing_mode: CP_CONFIG.mode };
+    var ymCalled = false;
     if (CP_CONFIG.ymCounterId && typeof window.ym === "function") {
-      try { window.ym(CP_CONFIG.ymCounterId, "reachGoal", goalName, goalParams); } catch (e) {}
+      try {
+        if (callback) {
+          ymCalled = true;
+          window.ym(CP_CONFIG.ymCounterId, "reachGoal", goalName, goalParams, callback);
+        } else {
+          window.ym(CP_CONFIG.ymCounterId, "reachGoal", goalName, goalParams);
+        }
+      } catch (e) { ymCalled = false; }
     }
     if (CP_CONFIG.vkPixelId) {
       try {
         window._tmr = window._tmr || [];
-        window._tmr.push({ type: "reachGoal", id: CP_CONFIG.vkPixelId, goal: goalName });
+        window._tmr.push({ type: "reachGoal", id: String(CP_CONFIG.vkPixelId), goal: goalName });
       } catch (e) {}
     }
+    if (callback && !ymCalled) callback();
   }
 
   function showToast(msg) {
@@ -2631,25 +2732,42 @@
     toast._timer = setTimeout(function() { toast.classList.remove("is-show"); }, 3500);
   }
 
-  // 5. Единая функция перехода по партнёрской ссылке (валидация URL ДО отправки целей!)
+  // 5. Единая функция перехода по партнёрской ссылке (защита от дублей + живой qualified_redirect + callback)
   function isLivePartnerUrl(url) {
     return Boolean(url && url.indexOf("ВАША-ПАРТНЕРСКАЯ-ССЫЛКА") === -1 && /^https?:\/\//i.test(url));
   }
 
-  function redirectToPartner(sourceGoal) {
+  function redirectToPartner(sourceGoal, ev) {
+    if (isRedirecting) return;
     var targetUrl = buildPartnerUrl();
     if (!isLivePartnerUrl(targetUrl)) {
       showToast(t("toast_placeholder_url"));
       return;
     }
-    trackGoal(sourceGoal);
-    trackGoal("partner_redirect");
-    if (userInteracted || (Date.now() - pageOpenedAt) >= 12000) {
+    isRedirecting = true;
+    var elapsed = Date.now() - pageOpenedAt;
+    var isTrustedClick = !ev || ev.isTrusted !== false;
+    var hasNoHeadless = !navigator.webdriver && !(window.callPhantom || window._phantom || window.__nightmare) && (!navigator.languages || navigator.languages.length > 0);
+    var isQualified = isTrustedClick && !isSuspiciousBurst && hasNoHeadless && hasHumanInput && elapsed >= 3500 && (userInteracted || maxScrollPct >= 25 || elapsed >= 6000);
+    if (isTrustedClick && !isSuspiciousBurst) trackGoal(sourceGoal);
+    if (isQualified && sessionGoalOnce("_cp_qr_sent", 0)) {
       trackGoal("qualified_redirect");
     }
-    setTimeout(function() {
+    var navigated = false;
+    function go() {
+      if (navigated) return;
+      navigated = true;
       window.location.href = targetUrl;
-    }, 220);
+    }
+    if (isTrustedClick && !isSuspiciousBurst && sessionGoalOnce("_cp_pr_sent", 30000)) {
+      var fbTimer = setTimeout(go, 650);
+      trackGoal("partner_redirect", function() {
+        clearTimeout(fbTimer);
+        go();
+      });
+    } else {
+      go();
+    }
   }
 
   // 6. Локализация и форматирование сумм
@@ -2688,20 +2806,36 @@
   var MODE_COEF = { walk: 0.72, bike: 0.92, car: 1.0 };
   function updateCalculator() {
     var maxDay = Number(CP_CONFIG.dailyIncomeMax) || 3400;
-    var raw = maxDay * (MODE_COEF[currentMode] || 0.72) * (currentHours / 10);
-    var rounded = Math.min(maxDay, Math.max(800, Math.round(raw / 100) * 100));
+    var modeCoef = MODE_COEF[currentMode] || 0.72;
+    var modeMax = Math.min(maxDay, Math.round((maxDay * modeCoef) / 100) * 100);
+    var raw = maxDay * modeCoef * (currentHours / 10);
+    var rounded = Math.min(modeMax, Math.max(400, Math.round(raw / 100) * 100));
 
     var calcEl = document.getElementById("cp-calc-val");
     if (calcEl) calcEl.textContent = t("calc_res_fmt").replace("{amount}", formatRub(rounded));
 
     var kpiEl = document.getElementById("cp-kpi-income");
-    if (kpiEl) kpiEl.textContent = t("kpi_income_fmt").replace("{amount}", formatRub(maxDay));
+    if (kpiEl) kpiEl.textContent = t("kpi_income_fmt").replace("{amount}", formatRub(modeMax));
+  }
+
+  function pulseCalcResult() {
+    var box = root.querySelector(".cp-calc-result");
+    if (!box) return;
+    box.classList.remove("is-updated");
+    void box.offsetWidth;
+    box.classList.add("is-updated");
+    clearTimeout(box._pulseTimer);
+    box._pulseTimer = setTimeout(function() { box.classList.remove("is-updated"); }, 1400);
   }
 
   function setTransportMode(mode, fromUser) {
     if (!MODE_COEF[mode]) return;
     currentMode = mode;
-    if (fromUser) { userInteracted = true; trackGoal("calc_interact"); }
+    if (fromUser) {
+      userInteracted = true;
+      pulseCalcResult();
+      if (!isSuspiciousBurst && sessionGoalOnce("_cp_calc_sent", 0)) trackGoal("calc_interact");
+    }
     var hidden = document.getElementById("cp-transport");
     if (hidden) hidden.value = mode;
     root.querySelectorAll("[data-calc-mode]").forEach(function(b) {
@@ -2715,7 +2849,11 @@
 
   function setHours(hours, fromUser) {
     currentHours = Number(hours) || 8;
-    if (fromUser) { userInteracted = true; trackGoal("calc_interact"); }
+    if (fromUser) {
+      userInteracted = true;
+      pulseCalcResult();
+      if (!isSuspiciousBurst && sessionGoalOnce("_cp_calc_sent", 0)) trackGoal("calc_interact");
+    }
     root.querySelectorAll("[data-calc-hours]").forEach(function(b) {
       b.classList.toggle("is-active", Number(b.getAttribute("data-calc-hours")) === currentHours);
     });
@@ -2796,7 +2934,9 @@
     }
     a.setAttribute("href", tgUrl);
     a.addEventListener("click", function(e) {
-      trackGoal("click_tg_support");
+      if ((!e || e.isTrusted !== false) && !isSuspiciousBurst && sessionGoalOnce("_cp_tg_sent", 0)) {
+        trackGoal("click_tg_support");
+      }
       if (tgUrl.indexOf("YOUR_TELEGRAM_USERNAME") !== -1) {
         e.preventDefault();
         showToast(t("toast_placeholder_tg"));
@@ -2817,14 +2957,14 @@
 
   // Единый обработчик всех CTA-кнопок
   root.querySelectorAll("[data-cp-cta]").forEach(function(btn) {
-    btn.addEventListener("click", function() {
+    btn.addEventListener("click", function(e) {
       var goal = btn.getAttribute("data-cp-cta");
       if (CP_CONFIG.mode === "form_and_redirect") {
-        trackGoal(goal);
+        if ((!e || e.isTrusted !== false) && !isSuspiciousBurst) trackGoal(goal);
         var reg = document.getElementById("cp-register");
         if (reg) reg.scrollIntoView({ behavior: "smooth", block: "start" });
       } else {
-        redirectToPartner(goal);
+        redirectToPartner(goal, e);
       }
     });
   });

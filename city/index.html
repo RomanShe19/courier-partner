@@ -8,6 +8,7 @@
   <link rel="canonical" href="https://eda-reg.ru/city/">
   <link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
   <link rel="preload" as="font" href="../assets/fonts/manrope-cyrillic.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/tokens.css">
   <link rel="stylesheet" href="../assets/fonts/manrope.css">
   <script type="application/ld+json">
 {
@@ -45,10 +46,10 @@
   </script>
   <noscript><div><img src="https://mc.yandex.ru/watch/115109185" style="position:absolute;left:-9999px;" alt="" /></div></noscript>
   <style>
-    :root { --bg:#F5F7FA; --card:#FFFFFF; --text:#1A1A1A; --muted:#5F6672; --accent:#00A8E8; --accent-h:#008AC4; --border:#E5E7EB; }
+    :root { --bg:var(--color-bg-alt); --card:var(--color-bg); --text:var(--color-text); --muted:var(--color-muted); --accent:var(--color-accent); --accent-h:var(--color-accent-hover); --border:var(--color-border); }
     * { box-sizing:border-box; }
     body { margin:0; font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
-    .wrap { max-width:1040px; margin:0 auto; padding:24px 18px 64px; }
+    .wrap { max-width:var(--container-main); margin:0 auto; padding:24px 18px 64px; }
     .topbar { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:24px; flex-wrap:wrap; }
     .back { color:var(--accent-h); text-decoration:none; font-weight:700; font-size:14px; }
     .btn { display:inline-flex; align-items:center; justify-content:center; padding:12px 20px; border-radius:12px; background:var(--accent); color:#fff; text-decoration:none; font-weight:800; font-size:15px; transition:.15s; }

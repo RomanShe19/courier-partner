@@ -55,6 +55,9 @@ def main() -> int:
         if "fonts.googleapis.com" in s or "fonts.gstatic.com" in s:
             errors.append(f"EXTERNAL_GOOGLE_FONTS: {rel}")
 
+        if "assets/tokens.css" not in s:
+            errors.append(f"MISSING_DESIGN_TOKENS: {rel}")
+
         if not re.search(r'<link rel="canonical" href="https://eda-reg\.ru/[^"]*"', s):
             errors.append(f"MISSING_CANONICAL: {rel}")
 

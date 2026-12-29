@@ -9,7 +9,8 @@ Public static GitHub Pages site (`https://eda-reg.ru/`, repo `RomanShe19/courier
 - `city/index.html` + `city/<slug>/index.html` — Hub + 25 priority city landing pages (each passes `utm_content=city_<slug>_<mode>` when no external ad `utm_content` is present).
 - `guide/samozanyatost/`, `guide/formats/`, `guide/sng/` (+ `ky/`, `uz/`, `tg/`) — SEO guide pages with `Article` + `BreadcrumbList` JSON-LD.
 - `privacy/index.html` — 152-FZ privacy policy page.
-- `assets/webp/*.webp`, `assets/fonts/manrope.css` (+ `.woff2`), `assets/icon.svg` — Self-hosted media & local fonts (no external Google Fonts).
+- `assets/webp/*.webp`, `assets/fonts/manrope.css` (+ `.woff2`), `assets/tokens.css`, `assets/icon.svg` — Self-hosted media, local fonts, and canonical Design Tokens (no external Google Fonts).
+- `DESIGN.md` — Canonical layout, spacing, responsive breakpoint, and Design Token contract (read before any UI/CSS/layout change).
 - `sitemap.xml`, `robots.txt`, `CNAME` — Search engine & custom domain configuration.
 - `scripts/verify.py` — Deterministic repository & compliance gate (also enforced in `.github/workflows/verify.yml`).
 

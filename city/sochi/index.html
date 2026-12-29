@@ -1418,8 +1418,10 @@
   }
   #cp-landing .cp-hero-bullets { display: none !important; }
   #cp-city-check { display: none !important; }
-  #cp-landing .cp-kpi-pill {
+  #cp-landing .cp-hero-kpis {
     container-type: inline-size;
+  }
+  #cp-landing .cp-kpi-pill {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -1436,7 +1438,7 @@
   #cp-landing .cp-kpi-lbl {
     text-align: center;
   }
-  @container (min-width: 230px) {
+  @container (min-width: 720px) {
     #cp-landing .cp-kpi-pill {
       flex-direction: row;
       flex-wrap: nowrap;

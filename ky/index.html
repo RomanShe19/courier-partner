@@ -1552,12 +1552,15 @@
   }
   @media (min-width: 641px) and (max-width: 1024px) {
     #cp-landing .cp-hero-overlay {
-      gap: 12px;
+      width: 330px;
+      max-width: calc(100% - 44px);
       right: 22px;
-      bottom: 22px;
+      left: auto;
+      gap: 12px;
     }
     #cp-landing .cp-hero-chip {
-      min-width: 310px;
+      min-width: 0;
+      width: 100%;
       padding: 16px 22px;
       border-radius: 16px;
     }

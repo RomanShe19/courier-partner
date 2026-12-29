@@ -13,7 +13,7 @@ Canonical UI/UX layout and visual contract for `eda-reg.ru`. All future layout, 
 - **Section alternation:** Adjacent sections alternate `--color-bg` (`#FFFFFF`) and `--color-bg-alt` (`#F4F8FB`) so visual boundaries are clear without heavy borders.
 - **Alignment rules:**
   - Never restrict subtitles or helper text with an arbitrary narrow `max-width` (e.g., `540px`) inside a full-width single-column block — allow `max-width: 100%` so text flows naturally to the container width.
-  - Centered callout bars (`.cp-memo-bar`, `.cp-final-cta`) center both heading/copy (`text-wrap: balance`) and full-width primary CTA buttons.
+  - Callout bars: `.cp-final-cta` centers both heading/copy (`text-wrap: balance`) and CTA; `.cp-memo-bar` left-aligns helper text with a full-width centered primary CTA underneath.
   - KPI pills (`.cp-kpi-pill`) center content vertically and horizontally; when container width permits (`@container (min-width: 720px)` on `.cp-hero-kpis`), render in a single crisp horizontal line; otherwise stack cleanly in 2 centered lines.
 
 ## 3. Spacing & Density Scale (4px / 8px Ramp)

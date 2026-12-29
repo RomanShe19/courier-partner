@@ -1634,6 +1634,57 @@
     margin-top: 10px;
   }
 
+
+  /* Фиксы по итогам независимого ревью Astra-6.3 (P1 #1-#4 + P2) */
+  #cp-landing {
+    overflow-x: clip;
+  }
+  /* P1 #1: KPI на планшете 720-860px без обрезания 3-й плашки */
+  @container (min-width: 720px) and (max-width: 860px) {
+    #cp-landing .cp-kpi-pill {
+      padding: 14px 8px;
+      gap: 4px;
+      min-height: 68px;
+    }
+    #cp-landing .cp-kpi-pill:not(.is-accent) .cp-kpi-val,
+    #cp-landing .cp-kpi-pill:not(.is-accent) .cp-kpi-lbl {
+      font-size: 16px;
+    }
+    #cp-landing .cp-kpi-pill.is-accent .cp-kpi-val {
+      font-size: 18px;
+    }
+    #cp-landing .cp-kpi-pill.is-accent .cp-kpi-lbl {
+      font-size: 13px;
+    }
+  }
+  /* P1 #2: Карточки форматов на Medium (641-960px) не обрезают текст и CTA */
+  @media (min-width: 641px) and (max-width: 960px) {
+    #cp-landing .cp-format-card {
+      aspect-ratio: auto;
+      min-height: 290px;
+    }
+  }
+  /* P1 #3: Раскрытый FAQ не обрезается при resize или догрузке шрифтов */
+  #cp-landing .cp-faq-item.is-open .cp-faq-a {
+    max-height: none !important;
+  }
+  /* P2: 5 кнопок часов в калькуляторе в 1 ровный ряд + 44px touch targets */
+  #cp-landing .cp-seg-row-4 {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  #cp-landing .cp-seg-btn {
+    min-height: var(--touch-min);
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+  #cp-landing .cp-exit-close {
+    min-width: var(--touch-min);
+    min-height: var(--touch-min);
+  }
+  #cp-landing .cp-exit-btn-cta {
+    min-height: var(--touch-min);
+  }
+
 </style>
 
 <div id="cp-landing">
@@ -3774,7 +3825,10 @@
       }
       shown = true;
       applyCopy();
+      overlay._prevFocus = document.activeElement;
+      document.documentElement.style.overflow = "hidden";
       overlay.classList.add("is-open");
+      setTimeout(function() { try { closeBtn.focus(); } catch (e) {} }, 30);
       if (CP_CONFIG && CP_CONFIG.ymCounterId && typeof window.ym === "function") {
         try {
           window.ym(CP_CONFIG.ymCounterId, "params", { exit_intent_shown: variant });
@@ -3787,7 +3841,19 @@
 
     function closeExitModal() {
       overlay.classList.remove("is-open");
+      document.documentElement.style.overflow = "";
+      if (overlay._prevFocus && typeof overlay._prevFocus.focus === "function") {
+        try { overlay._prevFocus.focus(); } catch (e) {}
+      }
     }
+    overlay.addEventListener("keydown", function(e) {
+      if (e.key !== "Tab" || !overlay.classList.contains("is-open")) return;
+      var focusables = overlay.querySelectorAll("button, a[href], [tabindex]:not([tabindex='-1'])");
+      if (!focusables.length) return;
+      var first = focusables[0], last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
 
     closeBtn.addEventListener("click", closeExitModal);
     overlay.addEventListener("click", function(e) {

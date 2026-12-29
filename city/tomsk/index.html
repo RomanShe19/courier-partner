@@ -2937,27 +2937,37 @@
   var isRedirecting = false;
   var rapidClickCount = 0;
   var isSuspiciousBurst = false;
-  function sessionGoalOnce(key, ttlMs) {
+  function canSendSessionGoal(key, ttlMs) {
     try {
       var prev = Number(sessionStorage.getItem(key) || "0");
       var now = Date.now();
       if (prev && (!ttlMs || (now - prev) < ttlMs)) return false;
-      sessionStorage.setItem(key, String(now));
     } catch (e) {}
     return true;
   }
-  ["pointermove", "touchstart", "keydown"].forEach(function(evName) {
+  function markSessionGoalSent(key) {
+    try { sessionStorage.setItem(key, String(Date.now())); } catch (e) {}
+  }
+  function sessionGoalOnce(key, ttlMs) {
+    if (!canSendSessionGoal(key, ttlMs)) return false;
+    markSessionGoalSent(key);
+    return true;
+  }
+  ["pointerdown", "pointermove", "touchstart", "keydown"].forEach(function(evName) {
     window.addEventListener(evName, function(e) {
       if (!e || e.isTrusted !== false) hasHumanInput = true;
     }, { passive: true, once: true });
   });
   document.addEventListener("click", function(e) {
-    if (e && e.isTrusted === false) { isSuspiciousBurst = true; return; }
+    if (e && e.isTrusted === false) return;
     if ((Date.now() - pageOpenedAt) < 5000) {
       rapidClickCount += 1;
       if (rapidClickCount > 8) isSuspiciousBurst = true;
     }
   }, true);
+  window.addEventListener("pageshow", function() {
+    isRedirecting = false;
+  });
   window.addEventListener("scroll", function() {
     hasHumanInput = true;
     var docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
@@ -3075,26 +3085,44 @@
     isRedirecting = true;
     var elapsed = Date.now() - pageOpenedAt;
     var isTrustedClick = !ev || ev.isTrusted !== false;
+    if (isTrustedClick) hasHumanInput = true;
     var hasNoHeadless = !navigator.webdriver && !(window.callPhantom || window._phantom || window.__nightmare) && (!navigator.languages || navigator.languages.length > 0);
     var isQualified = isTrustedClick && !isSuspiciousBurst && hasNoHeadless && hasHumanInput && elapsed >= 3500 && (userInteracted || maxScrollPct >= 25 || elapsed >= 6000);
+    var sendPartner = isTrustedClick && !isSuspiciousBurst && canSendSessionGoal("_cp_pr_sent", 30000);
+    var sendQualified = isQualified && canSendSessionGoal("_cp_qr_sent", 0);
     if (isTrustedClick && !isSuspiciousBurst) trackGoal(sourceGoal);
-    if (isQualified && sessionGoalOnce("_cp_qr_sent", 0)) {
-      trackGoal("qualified_redirect");
-    }
+
     var navigated = false;
     function go() {
       if (navigated) return;
       navigated = true;
       window.location.href = targetUrl;
     }
-    if (isTrustedClick && !isSuspiciousBurst && sessionGoalOnce("_cp_pr_sent", 30000)) {
-      var fbTimer = setTimeout(go, 650);
-      trackGoal("partner_redirect", function() {
+
+    var pending = (sendPartner ? 1 : 0) + (sendQualified ? 1 : 0);
+    if (pending === 0) {
+      go();
+      return;
+    }
+    var fbTimer = setTimeout(go, 700);
+    function onGoalDone() {
+      pending -= 1;
+      if (pending <= 0) {
         clearTimeout(fbTimer);
         go();
+      }
+    }
+    if (sendQualified) {
+      trackGoal("qualified_redirect", function() {
+        markSessionGoalSent("_cp_qr_sent");
+        onGoalDone();
       });
-    } else {
-      go();
+    }
+    if (sendPartner) {
+      trackGoal("partner_redirect", function() {
+        markSessionGoalSent("_cp_pr_sent");
+        onGoalDone();
+      });
     }
   }
 
@@ -3745,16 +3773,21 @@
       closeExitModal();
     });
 
-    ctaBtn.addEventListener("click", function() {
+    ctaBtn.addEventListener("click", function(e) {
       hasConverted = true;
       if (CP_CONFIG && CP_CONFIG.ymCounterId && typeof window.ym === "function") {
         try {
           window.ym(CP_CONFIG.ymCounterId, "params", { exit_intent_click_cta: variant });
-        } catch (e) {}
+        } catch (err) {}
       }
       closeExitModal();
-      var mainCta = document.querySelector("[data-cp-cta]");
-      if (mainCta) mainCta.click();
+      if (CP_CONFIG.mode === "form_and_redirect") {
+        if ((!e || e.isTrusted !== false) && !isSuspiciousBurst) trackGoal("click_exit_cta");
+        var reg = document.getElementById("cp-register");
+        if (reg) reg.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else {
+        redirectToPartner("click_exit_cta", e);
+      }
     });
 
     if (forcePreview === "A" || forcePreview === "B") {

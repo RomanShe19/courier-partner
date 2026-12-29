@@ -1407,6 +1407,27 @@
     #cp-landing .cp-exit-card .cp-exit-chips { margin: 0 0 16px !important; }
   }
 
+
+  /* Обновление Hero (подзаголовок, скрытие галочек и проверки города, адаптивные KPI) */
+  #cp-landing .cp-hero-sub {
+    margin: 0 0 20px;
+    font-size: 16.5px;
+    line-height: 1.5;
+    color: var(--cp-muted);
+    max-width: 540px;
+  }
+  #cp-landing .cp-hero-bullets { display: none !important; }
+  #cp-city-check { display: none !important; }
+  #cp-landing .cp-kpi-val {
+    font-size: clamp(16px, 1.9vw, 22px);
+    line-height: 1.15;
+  }
+  @media (max-width: 640px) {
+    #cp-landing .cp-hero-sub { font-size: 15px; margin-bottom: 16px; }
+    #cp-landing .cp-kpi-val { font-size: 15px; }
+    #cp-landing .cp-kpi-lbl { font-size: 11.5px; }
+  }
+
 </style>
 
 <div id="cp-landing">
@@ -1448,7 +1469,8 @@
           <span class="cp-badge-dot"></span>
           <span data-i18n="hero_badge">Официальный партнёр сервисов заказа еды</span>
         </div>
-        <h1 class="cp-hero-title" id="cp-hero-title" data-i18n="hero_title">Станьте курьером-партнёром сервисов Яндекс.Еда и Яндекс.Лавка в Благовещенске</h1>
+        <h1 class="cp-hero-title" id="cp-hero-title" data-i18n="hero_title">Поможем стать курьером-партнёром в Благовещенске — от регистрации до первых заказов!</h1>
+        <p class="cp-hero-sub" data-i18n="hero_sub">Организуем подключение, поможем с оформлением и подскажем, как выйти на первые заказы.</p>
 
         <div class="cp-hero-kpis">
           <div class="cp-kpi-pill is-accent">
@@ -1456,12 +1478,12 @@
             <div class="cp-kpi-lbl" data-i18n="kpi_income_lbl">доход в день</div>
           </div>
           <div class="cp-kpi-pill">
-            <div class="cp-kpi-val cp-num" data-i18n="kpi_start_val">1–2 дня</div>
-            <div class="cp-kpi-lbl" data-i18n="kpi_start_lbl">до первого слота</div>
+            <div class="cp-kpi-val" data-i18n="kpi_start_val">Быстрая</div>
+            <div class="cp-kpi-lbl" data-i18n="kpi_start_lbl">регистрация</div>
           </div>
           <div class="cp-kpi-pill">
-            <div class="cp-kpi-val cp-num" data-i18n="kpi_cost_val">0 ₽</div>
-            <div class="cp-kpi-lbl" data-i18n="kpi_cost_lbl">вложений и сумка</div>
+            <div class="cp-kpi-val" data-i18n="kpi_cost_val">Свободное</div>
+            <div class="cp-kpi-lbl" data-i18n="kpi_cost_lbl">расписание</div>
           </div>
         </div>
 
@@ -1513,111 +1535,10 @@
   </section>
 
   <!-- БЛОК 2: КАЛЬКУЛЯТОР ДОХОДА + ФОРМАТЫ -->
-  <section class="cp-section cp-section-alt" id="cp-formats">
+  <section class="cp-section cp-section-alt" id="cp-benefits">
     <div class="cp-container">
       <div class="cp-section-head">
-        <h2 class="cp-section-title" data-i18n="formats_title">Рассчитайте ориентировочный доход за слот</h2>
-        <p class="cp-section-desc" data-i18n="formats_desc">
-          Выберите удобный способ передвижения и сколько часов готовы уделять доставкам — слоты можно менять в любой день.
-        </p>
-      </div>
-
-      <div class="cp-calc-box">
-        <div class="cp-calc-controls">
-          <div>
-            <span class="cp-calc-label" data-i18n="calc_mode_lbl">1. Способ передвижения</span>
-            <div class="cp-seg-row" role="group" aria-label="Способ передвижения">
-              <button type="button" class="cp-seg-btn is-active" data-calc-mode="walk" data-i18n="pill_walk">Пешком</button>
-              <button type="button" class="cp-seg-btn" data-calc-mode="bike" data-i18n="pill_bike">Вело / самокат</button>
-              <button type="button" class="cp-seg-btn" data-calc-mode="car" data-i18n="pill_car">Авто</button>
-            </div>
-          </div>
-          <div>
-            <span class="cp-calc-label" data-i18n="calc_hours_lbl">2. Длительность слотов в день</span>
-            <div class="cp-seg-row-4" role="group" aria-label="Часы в день">
-              <button type="button" class="cp-seg-btn" data-calc-hours="2" data-i18n="hours_2">2 ч</button>
-              <button type="button" class="cp-seg-btn" data-calc-hours="4" data-i18n="hours_4">4 ч</button>
-              <button type="button" class="cp-seg-btn" data-calc-hours="6" data-i18n="hours_6">6 ч</button>
-              <button type="button" class="cp-seg-btn is-active" data-calc-hours="8" data-i18n="hours_8">8 ч</button>
-              <button type="button" class="cp-seg-btn" data-calc-hours="10" data-i18n="hours_10">10 ч</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="cp-calc-result">
-          <div class="cp-calc-res-lbl" data-i18n="calc_res_lbl">Ориентир вознаграждения за день</div>
-          <div class="cp-calc-res-val cp-num" id="cp-calc-val">до 2 400 ₽</div>
-          <div class="cp-calc-res-note" data-i18n="calc_res_note">Зависит от города, спроса и числа выполненных заказов в слоте.</div>
-          <button type="button" class="cp-btn cp-btn-primary cp-btn-full" data-cp-cta="click_calc_cta" data-i18n="calc_cta">
-            Подключиться с этим форматом
-          </button>
-          <a href="#" class="cp-calc-tg-link" data-cp-tg target="_blank" rel="noopener noreferrer">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
-            <span data-i18n="btn_tg">Задать вопрос в Telegram</span>
-          </a>
-        </div>
-      </div>
-
-      <div class="cp-grid-3">
-        <article class="cp-format-card is-selected" data-cp-transport="walk" tabindex="0" role="button">
-          <div class="cp-format-img">
-            <img id="cp-img-walk" src="" width="800" height="600" alt="Пеший курьер-партнёр на городской улице" loading="lazy">
-          </div>
-          <div class="cp-format-top">
-            <span class="cp-format-tag" data-i18n="format1_tag">Без вложений</span>
-          </div>
-          <div class="cp-format-body">
-            <h3 class="cp-format-title" data-i18n="format1_title">Пешком</h3>
-            <p class="cp-format-desc" data-i18n="format1_desc">Доставки в пределах одного выбранного района рядом с домом или учёбой.</p>
-            <span class="cp-format-link">
-              <span data-i18n="format_choose">Выбрать этот формат</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </span>
-          </div>
-        </article>
-
-        <article class="cp-format-card" data-cp-transport="bike" tabindex="0" role="button">
-          <div class="cp-format-img">
-            <img id="cp-img-bike" src="" width="800" height="600" alt="Велокурьер на электровелосипеде" loading="lazy">
-          </div>
-          <div class="cp-format-top">
-            <span class="cp-format-tag" data-i18n="format2_tag">Популярный выбор</span>
-          </div>
-          <div class="cp-format-body">
-            <h3 class="cp-format-title" data-i18n="format2_title">На велосипеде / самокате</h3>
-            <p class="cp-format-desc" data-i18n="format2_desc">Больше выполненных заказов за один слот и быстрое передвижение без пробок.</p>
-            <span class="cp-format-link">
-              <span data-i18n="format_choose">Выбрать этот формат</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </span>
-          </div>
-        </article>
-
-        <article class="cp-format-card" data-cp-transport="car" tabindex="0" role="button">
-          <div class="cp-format-img">
-            <img id="cp-img-car" src="" width="800" height="600" alt="Автокурьер рядом с автомобилем" loading="lazy">
-          </div>
-          <div class="cp-format-top">
-            <span class="cp-format-tag" data-i18n="format3_tag">Комфорт в любую погоду</span>
-          </div>
-          <div class="cp-format-body">
-            <h3 class="cp-format-title" data-i18n="format3_title">На автомобиле</h3>
-            <p class="cp-format-desc" data-i18n="format3_desc">Комфортные маршруты в любую погоду, крупные заказы и максимум доставок за день.</p>
-            <span class="cp-format-link">
-              <span data-i18n="format_choose">Выбрать этот формат</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </span>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- БЛОК 3: ПРЕИМУЩЕСТВА СОТРУДНИЧЕСТВА -->
-  <section class="cp-section" id="cp-benefits">
-    <div class="cp-container">
-      <div class="cp-section-head">
-        <h2 class="cp-section-title" data-i18n="benefits_title">Почему выбирают подключение к партнёру</h2>
+        <h2 class="cp-section-title" data-i18n="benefits_title">Что вы получаете?</h2>
         <p class="cp-section-desc" data-i18n="benefits_desc">Прозрачные условия без скрытых взносов и живая помощь до первого выполненного заказа.</p>
       </div>
 
@@ -1715,8 +1636,7 @@
     </div>
   </section>
 
-  <!-- БЛОК 4: 3 ПРОСТЫХ ЭТАПА + ПАМЯТКА ДОХОДИМОСТИ -->
-  <section class="cp-section cp-section-alt" id="cp-steps">
+  <section class="cp-section" id="cp-steps">
     <div class="cp-container">
       <div class="cp-section-head">
         <h2 class="cp-section-title" data-i18n="steps_title">3 простых этапа до первых выплат</h2>
@@ -1757,6 +1677,114 @@
         <button type="button" class="cp-btn cp-btn-primary" data-cp-cta="click_steps_cta" data-i18n="steps_cta">
           Перейти к регистрации
         </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="cp-section cp-section-alt" id="cp-formats">
+    <div class="cp-container">
+      <div class="cp-section-head">
+        <h2 class="cp-section-title" data-i18n="formats_cards_title">Выберите удобный формат доставок</h2>
+        <p class="cp-section-desc" data-i18n="formats_cards_desc">Начинайте пешком без вложений, на велосипеде или на своём автомобиле — формат можно сменить в любой момент.</p>
+      </div>
+      <div class="cp-grid-3">
+        <article class="cp-format-card is-selected" data-cp-transport="walk" tabindex="0" role="button">
+          <div class="cp-format-img">
+            <img id="cp-img-walk" src="" width="800" height="600" alt="Пеший курьер-партнёр на городской улице" loading="lazy">
+          </div>
+          <div class="cp-format-top">
+            <span class="cp-format-tag" data-i18n="format1_tag">Без вложений</span>
+          </div>
+          <div class="cp-format-body">
+            <h3 class="cp-format-title" data-i18n="format1_title">Пешком</h3>
+            <p class="cp-format-desc" data-i18n="format1_desc">Доставки в пределах одного выбранного района рядом с домом или учёбой.</p>
+            <span class="cp-format-link">
+              <span data-i18n="format_choose">Выбрать этот формат</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </span>
+          </div>
+        </article>
+
+        <article class="cp-format-card" data-cp-transport="bike" tabindex="0" role="button">
+          <div class="cp-format-img">
+            <img id="cp-img-bike" src="" width="800" height="600" alt="Велокурьер на электровелосипеде" loading="lazy">
+          </div>
+          <div class="cp-format-top">
+            <span class="cp-format-tag" data-i18n="format2_tag">Популярный выбор</span>
+          </div>
+          <div class="cp-format-body">
+            <h3 class="cp-format-title" data-i18n="format2_title">На велосипеде / самокате</h3>
+            <p class="cp-format-desc" data-i18n="format2_desc">Больше выполненных заказов за один слот и быстрое передвижение без пробок.</p>
+            <span class="cp-format-link">
+              <span data-i18n="format_choose">Выбрать этот формат</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </span>
+          </div>
+        </article>
+
+        <article class="cp-format-card" data-cp-transport="car" tabindex="0" role="button">
+          <div class="cp-format-img">
+            <img id="cp-img-car" src="" width="800" height="600" alt="Автокурьер рядом с автомобилем" loading="lazy">
+          </div>
+          <div class="cp-format-top">
+            <span class="cp-format-tag" data-i18n="format3_tag">Комфорт в любую погоду</span>
+          </div>
+          <div class="cp-format-body">
+            <h3 class="cp-format-title" data-i18n="format3_title">На автомобиле</h3>
+            <p class="cp-format-desc" data-i18n="format3_desc">Комфортные маршруты в любую погоду, крупные заказы и максимум доставок за день.</p>
+            <span class="cp-format-link">
+              <span data-i18n="format_choose">Выбрать этот формат</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="cp-section" id="cp-calc-section">
+    <div class="cp-container">
+      <div class="cp-section-head">
+        <h2 class="cp-section-title" data-i18n="formats_title">Рассчитайте ориентировочный доход за слот</h2>
+        <p class="cp-section-desc" data-i18n="formats_desc">
+          Выберите удобный способ передвижения и сколько часов готовы уделять доставкам — слоты можно менять в любой день.
+        </p>
+      </div>
+
+      <div class="cp-calc-box">
+        <div class="cp-calc-controls">
+          <div>
+            <span class="cp-calc-label" data-i18n="calc_mode_lbl">1. Способ передвижения</span>
+            <div class="cp-seg-row" role="group" aria-label="Способ передвижения">
+              <button type="button" class="cp-seg-btn is-active" data-calc-mode="walk" data-i18n="pill_walk">Пешком</button>
+              <button type="button" class="cp-seg-btn" data-calc-mode="bike" data-i18n="pill_bike">Вело / самокат</button>
+              <button type="button" class="cp-seg-btn" data-calc-mode="car" data-i18n="pill_car">Авто</button>
+            </div>
+          </div>
+          <div>
+            <span class="cp-calc-label" data-i18n="calc_hours_lbl">2. Длительность слотов в день</span>
+            <div class="cp-seg-row-4" role="group" aria-label="Часы в день">
+              <button type="button" class="cp-seg-btn" data-calc-hours="2" data-i18n="hours_2">2 ч</button>
+              <button type="button" class="cp-seg-btn" data-calc-hours="4" data-i18n="hours_4">4 ч</button>
+              <button type="button" class="cp-seg-btn" data-calc-hours="6" data-i18n="hours_6">6 ч</button>
+              <button type="button" class="cp-seg-btn is-active" data-calc-hours="8" data-i18n="hours_8">8 ч</button>
+              <button type="button" class="cp-seg-btn" data-calc-hours="10" data-i18n="hours_10">10 ч</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="cp-calc-result">
+          <div class="cp-calc-res-lbl" data-i18n="calc_res_lbl">Ориентир вознаграждения за день</div>
+          <div class="cp-calc-res-val cp-num" id="cp-calc-val">до 2 400 ₽</div>
+          <div class="cp-calc-res-note" data-i18n="calc_res_note">Зависит от города, спроса и числа выполненных заказов в слоте.</div>
+          <button type="button" class="cp-btn cp-btn-primary cp-btn-full" data-cp-cta="click_calc_cta" data-i18n="calc_cta">
+            Подключиться с этим форматом
+          </button>
+          <a href="#" class="cp-calc-tg-link" data-cp-tg target="_blank" rel="noopener noreferrer">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+            <span data-i18n="btn_tg">Задать вопрос в Telegram</span>
+          </a>
+        </div>
       </div>
     </div>
   </section>
@@ -2126,14 +2154,15 @@
       brand_sub: "Яндекс.Еда • Яндекс.Лавка • Delivery Club",
       header_cta: "Начать подключение",
       hero_badge: "Официальный партнёр сервисов заказа еды",
-      hero_title: "Станьте курьером-партнёром сервисов Яндекс.Еда и Яндекс.Лавка в Благовещенске",
-      hero_title_city: "Станьте курьером-партнёром сервисов Яндекс.Еда и Яндекс.Лавка — {city}",
+      hero_title: "Поможем стать курьером-партнёром в Благовещенске — от регистрации до первых заказов!",
+      hero_title_city: "Поможем стать курьером-партнёром ({city}) — от регистрации до первых заказов!",
+      hero_sub: "Организуем подключение, поможем с оформлением и подскажем, как выйти на первые заказы.",
       kpi_income_fmt: "до {amount} ₽",
       kpi_income_lbl: "доход в день",
-      kpi_start_val: "1–2 дня",
-      kpi_start_lbl: "до первого слота",
-      kpi_cost_val: "0 ₽",
-      kpi_cost_lbl: "вложений и сумка",
+      kpi_start_val: "Быстрая",
+      kpi_start_lbl: "регистрация",
+      kpi_cost_val: "Свободное",
+      kpi_cost_lbl: "расписание",
       hero_b1_label: "Еженедельные / ежедневные выплаты:",
       hero_b1_text: "напрямую на вашу карту (кроме выходных)",
       hero_b2_label: "Свободное расписание:",
@@ -2147,6 +2176,8 @@
       hero_float_sub: "Старт без вложений и комиссий",
       hero_chip2_title: "Поддержка в Telegram",
       hero_chip2_sub: "Оператор поможет на каждом шаге",
+      formats_cards_title: "Выберите удобный формат доставок",
+      formats_cards_desc: "Начинайте пешком без вложений, на велосипеде или на своём автомобиле — формат можно сменить в любой момент.",
       formats_title: "Рассчитайте ориентировочный доход за слот",
       formats_desc: "Выберите удобный способ передвижения и сколько часов готовы уделять доставкам — слоты можно менять в любой день.",
       calc_mode_lbl: "1. Способ передвижения",
@@ -2163,7 +2194,7 @@
       format3_tag: "Комфорт в любую погоду", format3_title: "На автомобиле",
       format3_desc: "Комфортные маршруты в любую погоду, крупные заказы и максимум доставок за день.",
       format_choose: "Выбрать этот формат",
-      benefits_title: "Преимущества сотрудничества",
+      benefits_title: "Что вы получаете?",
       benefits_desc: "Доплаты, бонусы, страхование и защита на каждом слоте.",
       ben1_title: "Гарантированная выплата на\u00A0слоте",
       ben1_desc: "Минимальное вознаграждение начисляется, даже если на\u00A0слоте нет заказов.",
@@ -2248,14 +2279,15 @@
       brand_sub: "Яндекс.Еда • Яндекс.Лавка • Delivery Club",
       header_cta: "Кошулууну баштоо",
       hero_badge: "Тамак буюртма кызматтарынын расмий өнөктөшү",
-      hero_title: "Шаарыңызда Яндекс.Еда жана Лавканын курьер-өнөктөшү болуңуз",
-      hero_title_city: "Яндекс.Еда жана Лавканын курьер-өнөктөшү болуңуз — {city}",
+      hero_title: "Курьер-өнөктөш болууга жардам беребиз — катталуудан биринчи буюртмаларга чейин!",
+      hero_title_city: "Курьер-өнөктөш болууга жардам беребиз ({city}) — катталуудан биринчи буюртмаларга чейин!",
+      hero_sub: "Кошулууну уюштурабыз, катталууга жардам беребиз жана биринчи буюртмаларга кантип чыгууну көрсөтөбүз.",
       kpi_income_fmt: "{amount} ₽ чейин",
       kpi_income_lbl: "күнүмдүк киреше",
-      kpi_start_val: "1–2 күн",
-      kpi_start_lbl: "биринчи слотко",
-      kpi_cost_val: "0 ₽",
-      kpi_cost_lbl: "чыгымсыз, сумка акысыз",
+      kpi_start_val: "Тез",
+      kpi_start_lbl: "катталуу",
+      kpi_cost_val: "Эркин",
+      kpi_cost_lbl: "ырааттама",
       hero_b1_label: "Жумалык / күнүмдүк төлөмдөр:",
       hero_b1_text: "түздөн-түз банк картаңызга (дем алыш күндөрү которуулар жөнөтүлбөйт)",
       hero_b2_label: "Эркин расписание:",
@@ -2269,6 +2301,8 @@
       hero_float_sub: "Чыгымсыз жана комиссиясыз баштоо",
       hero_chip2_title: "Telegram колдоо",
       hero_chip2_sub: "Оператор ар бир кадамда жардам берет",
+      formats_cards_title: "Ыңгайлуу жеткирүү форматын тандаңыз",
+      formats_cards_desc: "Чыгымсыз жөө, велосипед же жеке унаа менен баштаңыз — форматты каалаган убакта өзгөртүүгө болот.",
       formats_title: "Бир слот үчүн болжолдуу кирешени эсептеңиз",
       formats_desc: "Жүрүү ыкмасын жана күнүнө канча саат бөлөрүңүздү тандаңыз — слотторду каалаган күнү өзгөртсө болот.",
       calc_mode_lbl: "1. Жүрүү ыкмасы",
@@ -2285,7 +2319,7 @@
       format3_tag: "Ар кандай аба ырайында", format3_title: "Унаа менен",
       format3_desc: "Ыңгайлуу каттамдар, чоң буйрутмалар жана күнүнө көбүрөөк жеткирүү.",
       format_choose: "Ушул форматты тандоо",
-      benefits_title: "Кызматташуунун артыкчылыктары",
+      benefits_title: "Сиз эмне аласыз?",
       benefits_desc: "Ар бир слотто кошумча төлөмдөр, бонустар жана коргоо.",
       ben1_title: "Слотто кепилденген төлөм",
       ben1_desc: "Слотто буйрутма болбосо да минималдуу сый акы эсептелет.",
@@ -2370,14 +2404,15 @@
       brand_sub: "Яндекс.Еда • Яндекс.Лавка • Delivery Club",
       header_cta: "Ulanishni boshlash",
       hero_badge: "Ovqat buyurtma xizmatlarining rasmiy hamkori",
-      hero_title: "Shahringizda Яндекс.Еда va Лавка kuryer-hamkori bo‘ling",
-      hero_title_city: "Яндекс.Еда va Лавка kuryer-hamkori bo‘ling — {city}",
+      hero_title: "Kuryer-hamkor bo‘lishga yordam beramiz — ro‘yxatdan o‘tishdan birinchi buyurtmalargacha!",
+      hero_title_city: "Kuryer-hamkor bo‘lishga yordam beramiz ({city}) — ro‘yxatdan o‘tishdan birinchi buyurtmalargacha!",
+      hero_sub: "Ulanishni tashkil qilamiz, rasmiylashtirishda yordam beramiz va birinchi buyurtmalarga qanday chiqishni ko‘rsatamiz.",
       kpi_income_fmt: "{amount} ₽ gacha",
       kpi_income_lbl: "kunlik daromad",
-      kpi_start_val: "1–2 kun",
-      kpi_start_lbl: "birinchi slotgacha",
-      kpi_cost_val: "0 ₽",
-      kpi_cost_lbl: "sarmoyasiz, sumka bepul",
+      kpi_start_val: "Tez",
+      kpi_start_lbl: "ro‘yxatdan o‘tish",
+      kpi_cost_val: "Erkin",
+      kpi_cost_lbl: "tartib",
       hero_b1_label: "Haftalik / kunlik to‘lovlar:",
       hero_b1_text: "to‘g‘ridan-to‘g‘ri bank kartangizga (dam olish kunlari o‘tkazmalar yuborilmaydi)",
       hero_b2_label: "Erkin jadval:",
@@ -2391,6 +2426,8 @@
       hero_float_sub: "Sarmoyasiz va komissiyasiz start",
       hero_chip2_title: "Telegram yordami",
       hero_chip2_sub: "Operator har bir bosqichda yordam beradi",
+      formats_cards_title: "Qulay yetkazish formatini tanlang",
+      formats_cards_desc: "Sarmoyasiz piyoda, velosipedda yoki shaxsiy avtomobilda boshlang — formatni istalgan vaqtda o‘zgartirish mumkin.",
       formats_title: "Bir slot uchun taxminiy daromadni hisoblang",
       formats_desc: "Harakatlanish usuli va kuniga necha soat ajratishingizni tanlang — slotlarni istalgan kuni o‘zgartirish mumkin.",
       calc_mode_lbl: "1. Harakatlanish usuli",
@@ -2407,7 +2444,7 @@
       format3_tag: "Har qanday ob-havoda", format3_title: "Avtomobilda",
       format3_desc: "Qulay yo‘nalishlar, yirik buyurtmalar va kuniga ko‘proq yetkazib berish.",
       format_choose: "Shu formatni tanlash",
-      benefits_title: "Hamkorlik afzalliklari",
+      benefits_title: "Siz nimalarga ega bo‘lasiz?",
       benefits_desc: "Har bir slotda qo‘shimcha to‘lovlar, bonuslar va sug‘urta himoyasi.",
       ben1_title: "Slotda kafolatlangan to‘lov",
       ben1_desc: "Slotda buyurtma bo‘lmasa ham minimal mukofot hisoblanadi.",
@@ -2492,14 +2529,15 @@
       brand_sub: "Яндекс.Еда • Яндекс.Лавка • Delivery Club",
       header_cta: "Оғози пайвастшавӣ",
       hero_badge: "Шарики расмии хизматрасониҳои фармоиши ғизо",
-      hero_title: "Дар шаҳри худ курьер-шарики Яндекс.Еда ва Лавка шавед",
-      hero_title_city: "Курьер-шарики Яндекс.Еда ва Лавка шавед — {city}",
+      hero_title: "Ба курьер-шарик шудан кӯмак мекунем — аз бақайдгирӣ то фармоишҳои аввал!",
+      hero_title_city: "Ба курьер-шарик шудан кӯмак мекунем ({city}) — аз бақайдгирӣ то фармоишҳои аввал!",
+      hero_sub: "Пайвастшавиро ташкил мекунем, дар бақайдгирӣ кӯмак мерасонем ва роҳи баромадан ба фармоишҳои аввалро мефаҳмонем.",
       kpi_income_fmt: "то {amount} ₽",
       kpi_income_lbl: "даромад дар рӯз",
-      kpi_start_val: "1–2 рӯз",
-      kpi_start_lbl: "то слоти аввал",
-      kpi_cost_val: "0 ₽",
-      kpi_cost_lbl: "бе сармоя, сумка ройгон",
+      kpi_start_val: "Бақайдгирии",
+      kpi_start_lbl: "зуд",
+      kpi_cost_val: "Ҷадвали",
+      kpi_cost_lbl: "озод",
       hero_b1_label: "Пардохтҳои ҳарҳафтаина / ҳаррӯза:",
       hero_b1_text: "мустақиман ба корти бонкии шумо (рӯзҳои истироҳат интиқол фиристода намешавад)",
       hero_b2_label: "Ҷадвали озод:",
@@ -2513,6 +2551,8 @@
       hero_float_sub: "Оғоз бе сармоя ва комиссия",
       hero_chip2_title: "Кумак дар Telegram",
       hero_chip2_sub: "Оператор дар ҳар қадам кумак мекунад",
+      formats_cards_title: "Формати муносиби расониданро интихоб кунед",
+      formats_cards_desc: "Бе сармоя пиёда, бо велосипед ё бо мошини худ оғоз кунед — форматро дар ҳар вақт иваз кардан мумкин аст.",
       formats_title: "Даромади тахминиро барои як слот ҳисоб кунед",
       formats_desc: "Усули ҳаракат ва чанд соат дар як рӯз ҷудо карданатонро интихоб кунед — слотҳоро ҳар рӯз иваз кардан мумкин аст.",
       calc_mode_lbl: "1. Усули ҳаракат",
@@ -2529,7 +2569,7 @@
       format3_tag: "Дар ҳар обу ҳаво", format3_title: "Бо автомобил",
       format3_desc: "Хатсайрҳои бароҳат, фармоишҳои калон ва расонидани бештар дар як рӯз.",
       format_choose: "Интихоби ин формат",
-      benefits_title: "Афзалиятҳои ҳамкорӣ",
+      benefits_title: "Шумо чӣ мегиред?",
       benefits_desc: "Иловапулиҳо, бонусҳо ва суғурта дар ҳар як слот.",
       ben1_title: "Пардохти кафолатнок дар слот",
       ben1_desc: "Ҳатто бе фармоиш дар слот мукофотпулии ҳадди ақал ҳисоб мешавад.",
@@ -2951,7 +2991,7 @@
     // Динамический Message Match города в H1 (?city=...)
     var h1 = document.getElementById("cp-hero-title");
     if (h1 && urlCity) {
-      h1.textContent = (currentLang === "ru" && urlCity === "Благовещенск") ? "Станьте курьером-партнёром сервисов Яндекс.Еда и Яндекс.Лавка в Благовещенске" : t("hero_title_city").replace("{city}", urlCity);
+      h1.textContent = (currentLang === "ru" && urlCity === "Благовещенск") ? "Поможем стать курьером-партнёром в Благовещенске — от регистрации до первых заказов!" : t("hero_title_city").replace("{city}", urlCity);
     }
 
     // Описание блока 5 в зависимости от режима

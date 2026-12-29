@@ -3816,7 +3816,7 @@
     }, { passive: true });
 
     setTimeout(function() {
-      if (window.innerWidth <= 640 && !shown && !hasConverted) {
+      if (window.innerWidth <= 640 && !shown && !hasConverted && maxScrollY >= 250 && document.visibilityState === "visible") {
         openExitModal();
       }
     }, 35000);

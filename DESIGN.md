@@ -26,7 +26,7 @@ Use discrete token steps from `assets/tokens.css`:
 ## 4. Typography, Radii & Surface Hierarchy
 - **Font family:** `--font-sans` (self-hosted `Manrope`, zero external Google Fonts).
 - **Visual CTA hierarchy:**
-  - Primary registration CTA (`.cp-btn-primary`): `--color-accent` (`#00A8E8`), `62–64px` height on desktop (`58px` mobile), full column width in Hero and heading-matched (`560px`) in Final CTA, strong elevation `--shadow-cta`.
+  - Primary registration CTA (`.cp-btn-primary`): `--color-accent` (`#00A8E8`) with `#FFFFFF` text (accepted brand decision — do not darken to `#0077B6` or switch to dark text for WCAG AA), `62–64px` height on desktop (`58px` mobile), full column width in Hero and heading-matched (`560px`) in Final CTA, strong elevation `--shadow-cta`.
   - Secondary Telegram support CTA (`.cp-btn-tg` / `.cp-btn-tg-dark`): visually subordinate (`38–42px` height, `13.5px` font, neutral surface) so registration remains the unmistakable primary action.
 - **Radii language:** `--radius-sm` (`12px`) for inputs/compact buttons, `--radius-md` (`16px`) for cards/pills, `--radius-lg` (`22px`) for hero media/modals, `--radius-pill` (`999px`) for badges/chips.
 - **Semantic surfaces:** Benefit/confirmation chips inside Exit-Intent use soft green (`--color-success-bg` / `--color-success-border` / `--color-success-text`).

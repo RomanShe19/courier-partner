@@ -1508,6 +1508,102 @@
     max-width: 100%;
   }
 
+
+  /* Точная полировка 939px / Medium и стыка секций (DESIGN.md) */
+  @container (min-width: 720px) {
+    #cp-landing .cp-kpi-pill {
+      flex-direction: row;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 18px 14px;
+      min-height: 76px;
+    }
+    #cp-landing .cp-kpi-pill:not(.is-accent) .cp-kpi-val,
+    #cp-landing .cp-kpi-pill:not(.is-accent) .cp-kpi-lbl {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--cp-accent-dark);
+      line-height: 1;
+      margin: 0;
+      white-space: nowrap;
+    }
+    #cp-landing .cp-kpi-pill.is-accent .cp-kpi-val {
+      font-size: 23px;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    #cp-landing .cp-kpi-pill.is-accent .cp-kpi-lbl {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1;
+      margin: 0;
+      white-space: nowrap;
+    }
+  }
+  @media (min-width: 641px) {
+    #cp-landing .cp-hero-actions .cp-btn-primary {
+      font-size: 20px;
+      font-weight: 800;
+      min-height: 66px;
+      letter-spacing: -0.01em;
+    }
+  }
+  @media (min-width: 641px) and (max-width: 1024px) {
+    #cp-landing .cp-hero-overlay {
+      gap: 12px;
+      right: 22px;
+      bottom: 22px;
+    }
+    #cp-landing .cp-hero-chip {
+      min-width: 310px;
+      padding: 16px 22px;
+      border-radius: 16px;
+    }
+    #cp-landing .cp-hero-chip-title {
+      font-size: 19px;
+      line-height: 1.2;
+    }
+    #cp-landing .cp-hero-chip-sub {
+      font-size: 14.5px;
+      margin-top: 3px;
+    }
+  }
+  #cp-landing .cp-memo-bar {
+    align-items: flex-start;
+    text-align: left;
+  }
+  #cp-landing .cp-memo-text {
+    text-align: left;
+    text-wrap: initial;
+  }
+  #cp-landing .cp-memo-bar .cp-btn-primary {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+  #cp-landing .cp-calc-box {
+    margin-bottom: 0;
+  }
+  #cp-landing #cp-calc-section {
+    padding-bottom: 44px;
+  }
+  #cp-landing #cp-register {
+    padding-top: 44px;
+  }
+  #cp-landing .cp-calc-tg-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    color: var(--cp-accent-dark);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    margin-top: 10px;
+  }
+
 </style>
 
 <div id="cp-landing">
@@ -1854,7 +1950,7 @@
           <button type="button" class="cp-btn cp-btn-primary cp-btn-full" data-cp-cta="click_calc_cta" data-i18n="calc_cta">Бо ин формат пайваст шудан</button>
           <a href="#" class="cp-calc-tg-link" data-cp-tg target="_blank" rel="noopener noreferrer">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
-            <span data-i18n="btn_tg">Задать вопрос в Telegram</span>
+            <span data-i18n="tg_support_cta">Задать вопрос в Telegram</span>
           </a>
         </div>
       </div>
@@ -1862,7 +1958,7 @@
   </section>
 
   <!-- БЛОК 5: БЫСТРЫЙ СТАРТ (quick_redirect) ИЛИ ЗАПАСНАЯ ФОРМА (form_and_redirect) -->
-  <section class="cp-section" id="cp-register">
+  <section class="cp-section cp-section-alt" id="cp-register">
     <div class="cp-container">
       <div class="cp-action-wrap">
         <div>
@@ -1973,7 +2069,7 @@
   </section>
 
   <!-- БЛОК 6: FAQ (6 ВОПРОСОВ) -->
-  <section class="cp-section cp-section-alt" id="cp-faq">
+  <section class="cp-section" id="cp-faq">
     <div class="cp-container">
       <div class="cp-section-head">
         <h2 class="cp-section-title" data-i18n="faq_title">Саволҳои маъмул</h2>

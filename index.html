@@ -1523,8 +1523,7 @@
           <img id="cp-img-hero" src="" width="800" height="600" alt="Курьер-партнёр с термосумкой в городе" loading="eager" fetchpriority="high">
           <div class="cp-hero-overlay">
             <div class="cp-hero-chip is-primary">
-              <div class="cp-hero-chip-title" data-i18n="hero_float_title">Термосумка в офисе — 0 ₽</div>
-              <div class="cp-hero-chip-sub" data-i18n="hero_float_sub">Старт без вложений и комиссий</div>
+              <div class="cp-hero-chip-title" data-i18n="hero_float_sub">Старт без вложений и комиссий</div>
             </div>
             <a class="cp-hero-chip" href="#" data-cp-tg target="_blank" rel="noopener noreferrer">
               <div class="cp-hero-chip-title" data-i18n="hero_chip2_title">Поддержка в Telegram</div>
@@ -2921,7 +2920,7 @@
     if (calcEl) calcEl.textContent = t("calc_res_fmt").replace("{amount}", formatRub(rounded));
 
     var kpiEl = document.getElementById("cp-kpi-income");
-    if (kpiEl) kpiEl.textContent = t("kpi_income_fmt").replace("{amount}", formatRub(modeMax));
+    if (kpiEl) kpiEl.textContent = t("kpi_income_fmt").replace("{amount}", formatRub(maxDay));
   }
 
   function pulseCalcResult() {
